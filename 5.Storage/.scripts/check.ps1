@@ -207,21 +207,24 @@ for ($PveIndex = 0; $PveIndex -lt $WINDOWS_SERVERS.Count; $PveIndex++) {
 # Résumé
 # --------------------------------------
 
-$TotalStudents = $Counter - 1
+# $TotalStudents = $Counter - 1
 
-if ($TotalStudents -gt 0) {
+# if ($TotalStudents -gt 0) {
 
-    $Percentage = [math]::Round(
-        ($SuccessCount * 100.0) / $TotalStudents,
-        2
-    )
-}
-else {
+#     $Percentage = [math]::Round(
+#         ($SuccessCount * 100.0) / $TotalStudents,
+#         2
+#     )
+# }
+# else {
 
-    $Percentage = 0
-}
+#     $Percentage = 0
+# }
 
-$md += "| :abacus: | $SuccessCount / $TotalStudents ($Percentage%) | | | |"
+# $md += "| :abacus: | $SuccessCount / $TotalStudents ($Percentage%) | | | |"
+
+Write-Summary -SuccessCount $SuccessCount -TotalCount $TotalStudents
+
 
 # --------------------------------------
 # Export
