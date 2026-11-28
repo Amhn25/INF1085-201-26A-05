@@ -54,7 +54,7 @@ $md += ""
 
 $md += "| Symbole | Signification |"
 $md += "|----------|-------------|"
-$md += "| :racing_car: | VM stockée sur nvme-storage |"
+$md += "| :bullettrain_side: | VM stockée sur nvme-storage |"
 $md += "| :x: | VM absente du stockage NVMe |"
 $md += "| :no_entry: | SSH impossible vers le PVE |"
 
@@ -149,7 +149,7 @@ for ($PveIndex = 0; $PveIndex -lt $WINDOWS_SERVERS.Count; $PveIndex++) {
                 $NVMeVMs.ContainsKey($VmId)
             ) {
 
-                $Status = ":racing_car:"
+                $Status = ":bullettrain_side:"
 
                 $SuccessCount++
 
