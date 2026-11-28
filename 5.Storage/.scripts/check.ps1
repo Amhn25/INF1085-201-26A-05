@@ -54,7 +54,7 @@ $md += ""
 
 $md += "| Symbole | Signification |"
 $md += "|----------|-------------|"
-$md += "| :white_check_mark: | VM stockée sur nvme-storage |"
+$md += "| :skateboard: | VM stockée sur nvme-storage |"
 $md += "| :x: | VM absente du stockage NVMe |"
 $md += "| :no_entry: | SSH impossible vers le PVE |"
 
@@ -62,8 +62,8 @@ $md += ""
 $md += "## :a: Presence"
 $md += ""
 
-$md += "| # | Boreal :id: | :link: PVE | VM:id: | :floppy_disk: NVMe |"
-$md += "|---|-------------|------------|--------|--------------------|"
+$md += "| # | Boreal :id: | :link: PVE | VM :id: | :floppy_disk: NVMe |"
+$md += "|---|-------------|------------|---------|--------------------|"
 
 # --------------------------------------
 # Validation
@@ -159,7 +159,7 @@ for ($PveIndex = 0; $PveIndex -lt $WINDOWS_SERVERS.Count; $PveIndex++) {
             }
             else {
 
-                $Status = ":bucket:"
+                $Status = ":x:"
 
                 Write-Host `
                     "Étudiant $StudentID : VM $VmId n'utilise pas nvme-storage" `
