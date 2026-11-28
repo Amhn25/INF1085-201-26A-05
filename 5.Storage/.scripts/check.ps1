@@ -207,7 +207,8 @@ for ($PveIndex = 0; $PveIndex -lt $WINDOWS_SERVERS.Count; $PveIndex++) {
 # Résumé
 # --------------------------------------
 
-# $TotalStudents = $Counter - 1
+$TotalStudents = $Counter - 1
+$md += Write-Summary -SuccessCount $SuccessCount -TotalCount $TotalStudents
 
 # if ($TotalStudents -gt 0) {
 
@@ -223,7 +224,6 @@ for ($PveIndex = 0; $PveIndex -lt $WINDOWS_SERVERS.Count; $PveIndex++) {
 
 # $md += "| :abacus: | $SuccessCount / $TotalStudents ($Percentage%) | | | |"
 
-Write-Summary -SuccessCount $SuccessCount -TotalCount $TotalStudents
 
 
 # --------------------------------------
