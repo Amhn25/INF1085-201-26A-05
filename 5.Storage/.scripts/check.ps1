@@ -166,7 +166,7 @@ for ($PveIndex = 0; $PveIndex -lt $WINDOWS_SERVERS.Count; $PveIndex++) {
                     -ForegroundColor Red
             }
 
-            $md += "| $Counter | [$StudentID](../$StudentID/README.md) :point_right: $url | $VmId | $PveUrl | $Status |"
+            $md += "| $Counter | [$StudentID](../$StudentID/README.md) :point_right: $url | $VmId | [$PveHost]($PveUrl) | $Status |"
 
             $Counter++
         }
@@ -221,7 +221,6 @@ else {
     $Percentage = 0
 }
 
-$md += ""
 $md += "| :abacus: | $SuccessCount / $TotalStudents ($Percentage%) | | | |"
 
 # --------------------------------------
