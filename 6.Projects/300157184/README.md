@@ -1,15 +1,15 @@
-# 🌍 Projet – AfriMarché : mon serveur sur une VM Proxmox
+#  Projet – AfriMarché : mon serveur sur une VM Proxmox
 
-**🆔 Étudiante :** 300157184
-**🖥️ Serveur :** server56 — Proxmox VE 9.2.2
-**💻 VM :** 100 (VM-300157184)
-**🌐 Site :** http://10.7.236.206
-**🔌 API :** http://10.7.236.206/api/produits.php
-**🔑 Accès SSH :** `ssh anta@10.7.236.206`
+** Étudiante :** 300157184
+**Serveur :** server56 — Proxmox VE 9.2.2
+**VM :** 100 (VM-300157184)
+**Site :** http://10.7.236.206
+**API :** http://10.7.236.206/api/produits.php
+** Accès SSH :** `ssh anta@10.7.236.206`
 
 ---
 
-## 🎯 Objectif
+##  Objectif
 
 Transformer ma VM Linux en **serveur complet** pour **AfriMarché**, une boutique de produits 100 % africains : un **serveur web**, une **API** et une **base de données**.
 
@@ -24,7 +24,7 @@ Ce projet relie mes deux cours :
 
 ---
 
-## 🧱 Architecture
+##  Architecture
 
 ```
           Navigateur (PC)                       Internet
@@ -62,7 +62,7 @@ Ce projet relie mes deux cours :
 
 ---
 
-## 🔌 Mon API
+## Mon API
 
 | Méthode | Adresse | Rôle |
 |---|---|---|
@@ -102,7 +102,7 @@ Première commande enregistrée dans MariaDB (test depuis la VM) :
 
 ---
 
-## 1️⃣ Préparation de la VM
+## 1️ Préparation de la VM
 
 ### Réseau
 
@@ -185,7 +185,7 @@ sudo mariadb afrimarche -e "SELECT * FROM lignes_commande;"
 
 ---
 
-## 🐞 Problèmes rencontrés et solutions
+##  Problèmes rencontrés et solutions
 
 | Problème | Cause | Solution |
 |---|---|---|
@@ -213,7 +213,7 @@ sudo mariadb afrimarche -e "SELECT * FROM lignes_commande;"
 - ✅ Commandes du site enregistrées dans la base, avec un numéro
 - ✅ Taux de change du jour via ExchangeRate-API (prix en FCFA, euros, dollars US…)
 
-## 🚀 Améliorations possibles
+##  Améliorations possibles
 
 - Ajouter **HTTPS** (Apache + `mod_ssl`)
 - Brancher aussi l'application mobile NativeScript sur `http://10.7.236.206/api/`
