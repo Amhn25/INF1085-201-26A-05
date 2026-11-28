@@ -167,21 +167,7 @@ for ($i = 0; $i -lt $STUDENTS.Count; $i++) {
 # --------------------------------------
 
 $TotalStudents = $Counter - 1
-
-if ($TotalStudents -gt 0) {
-
-    $Percentage = [math]::Round(
-        ($SuccessCount * 100) / $TotalStudents,
-        2
-    )
-}
-else {
-
-    $Percentage = 0
-}
-
-$md += ""
-$md += "| :abacus: | `$\displaystyle\sum_{i=1}^{$TotalStudents} s_i$ = $SuccessCount :chart_with_upwards_trend: = $Percentage% | | |"
+$md += Write-Summary -SuccessCount $SuccessCount -TotalCount $TotalStudents
 
 # --------------------------------------
 # Export

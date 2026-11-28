@@ -1,4 +1,4 @@
-# Precision au 27-11-2026 15:34
+# Precision au 28-11-2026 16:19
 
 | Table des matieres | Description |
 |--------------------|-------------|
@@ -50,5 +50,4 @@
 | 31 | [300157374](../300157374/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/255961683?s=460&v=4' width=20 height=20></image>](https://github.com/yanisna) | [-](-) | :x: |
 | 32 | [300157416](../300157416/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232939450?s=460&v=4' width=20 height=20></image>](https://github.com/lounisyounes) | [-](-) | :x: |
 | 33 | [300157424](../300157424/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/258873685?s=460&v=4' width=20 height=20></image>](https://github.com/MA-JID-06) | [-](-) | :x: |
-
-| :abacus: | $\displaystyle\sum_{i=1}^{33} s_i$ = 10 :chart_with_upwards_trend: = 30.3% | | |
+| :abacus: | \$\displaystyle\sum_{i=1}^{33} s_i\$ = 10 📈 30.3% |
