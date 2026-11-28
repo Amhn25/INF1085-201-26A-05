@@ -62,8 +62,8 @@ $md += ""
 $md += "## :a: Presence"
 $md += ""
 
-$md += "| # | Boreal :id: | VMID | :link: PVE | :floppy_disk: NVMe |"
-$md += "|---|-------------|------|----------|----------------|"
+$md += "| # | Boreal :id: | :link: PVE | VM:id: | :floppy_disk: NVMe |"
+$md += "|---|-------------|------------|--------|--------------------|"
 
 # --------------------------------------
 # Validation
@@ -149,7 +149,7 @@ for ($PveIndex = 0; $PveIndex -lt $WINDOWS_SERVERS.Count; $PveIndex++) {
                 $NVMeVMs.ContainsKey($VmId)
             ) {
 
-                $Status = ":white_check_mark:"
+                $Status = ":skateboard:"
 
                 $SuccessCount++
 
@@ -159,14 +159,14 @@ for ($PveIndex = 0; $PveIndex -lt $WINDOWS_SERVERS.Count; $PveIndex++) {
             }
             else {
 
-                $Status = ":x:"
+                $Status = ":bucket:"
 
                 Write-Host `
                     "Étudiant $StudentID : VM $VmId n'utilise pas nvme-storage" `
                     -ForegroundColor Red
             }
 
-            $md += "| $Counter | [$StudentID](../$StudentID/README.md) :point_right: $url | $VmId | [$PveHost]($PveUrl) | $Status |"
+            $md += "| $Counter | [$StudentID](../$StudentID/README.md) :point_right: $url | [$PveHost]($PveUrl) | $VmId | $Status |"
 
             $Counter++
         }
