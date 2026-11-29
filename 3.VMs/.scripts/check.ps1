@@ -1,5 +1,5 @@
 # --------------------------------------
-# Validation INF1084 - Services Windows et AD DS
+# Validation INF1084 - Service SSH
 # --------------------------------------
 
 # Forcer UTF-8
@@ -20,26 +20,23 @@ $PSDefaultParameterValues['Set-Content:Encoding'] = 'utf8'
 # Importer les fonctions du lab
 . .scripts/functions.ps1
 
-if (-not $SERVERS) {
-    Write-Host "La variable `$SERVERS n'a pas été trouvée dans students.ps1" -ForegroundColor Red
+if (-not $WINDOWS_SERVERS) {
+
+    Write-Host `
+        "La variable `$WINDOWS_SERVERS n'a pas été trouvée." `
+        -ForegroundColor Red
+
     exit
 }
 
-# --------------------------------------
-# Authentification
-# --------------------------------------
+if (-not $SERVERS) {
 
-$User = "Administrator"
+    Write-Host `
+        "La variable `$SERVERS n'a pas été trouvée." `
+        -ForegroundColor Red
 
-$Password = ConvertTo-SecureString `
-    "Infra@2024" `
-    -AsPlainText `
-    -Force
-
-$Credential = New-Object System.Management.Automation.PSCredential (
-    $User,
-    $Password
-)
+    exit
+}
 
 # --------------------------------------
 # README
@@ -51,86 +48,129 @@ $md = @()
 
 $md += "# Precision au $timestamp"
 $md += ""
+
 $md += "| Table des matieres | Description |"
 $md += "|--------------------|-------------|"
-$md += "| :a: [Presence](#a-presence) | La VM est accessible |"
-$md += "| :b: [Precision](#b-precision) | Verification des services AD |"
+$md += "| :a: #a-presence | Verification SSH |"
+
 $md += ""
 $md += "## Legende"
 $md += ""
+
 $md += "| Symbole | Signification |"
 $md += "|----------|-------------|"
 $md += "| :white_check_mark: | Service SSH actif |"
-$md += "| :x: | Service SSH arrêté |"
+$md += "| :x: | Service SSH inactif |"
 $md += "| :no_entry: | Connexion SSH impossible |"
+
 $md += ""
-$md += "## :b: Precision"
+$md += "## :a: Presence"
 $md += ""
-$md += "| # | Boreal :id: | :link: IP | :lock: SSH |"
-$md += "|---|-------------|-----------|------------|"
+
+$md += "| # | Boreal :id: | :link: VM |  :link: PVE | VM :id: | :lock: SSH |"
+$md += "|---|-------------|-----------|------------|----------|------------|"
 
 # --------------------------------------
 # Validation
 # --------------------------------------
 
+$StudentsPerPVE = 8
+
 $SuccessCount = 0
 $Counter = 1
 
-for ($i = 0; $i -lt $STUDENTS.Count; $i++) {
+for ($PveIndex = 0; $PveIndex -lt $WINDOWS_SERVERS.Count; $PveIndex++) {
 
-    $parts = $STUDENTS[$i] -split '\|'
-
-    $server_parts = $SERVERS[$i] -split '\|'
-
-    $ServerIP = $server_parts[0]
-    $AdminIP  = $server_parts[1]
-
-    $StudentID = $parts[0]
-    $GitHubID  = $parts[1]
-    $AvatarID  = $parts[2]
-
-    $url = Get-GitHubAvatarLink `
-        -GitHubID $GitHubID `
-        -AvatarID $AvatarID
+    $PveHost = $WINDOWS_SERVERS[$PveIndex]
 
     Write-Host ""
-    Write-Host "Connexion SSH à $AdminIP@$ServerIP ..." -ForegroundColor Cyan
+    Write-Host "Analyse du groupe associé à $PveHost ..." `
+        -ForegroundColor Cyan
 
-    try {
+    $StartIndex = $PveIndex * $StudentsPerPVE
 
-        $SSHStatus = ssh `
-            -i ~/.ssh/b300098957@ramena `
-            -o ConnectTimeout=10 `
-            -o BatchMode=yes `
-            "$AdminIP@$ServerIP" `
-            "systemctl is-active ssh 2>/dev/null"
+    $EndIndex = [Math]::Min(
+        $StartIndex + $StudentsPerPVE - 1,
+        $STUDENTS.Count - 1
+    )
 
-        $SSHStatus = $SSHStatus.Trim()
+    for ($i = $StartIndex; $i -le $EndIndex; $i++) {
 
-        Write-Host "SSH : $SSHStatus"
+        $parts = $STUDENTS[$i] -split '\|'
 
-        if ($SSHStatus -eq "active") {
+        $StudentID = $parts[0]
+        $GitHubID  = $parts[1]
+        $AvatarID  = $parts[2]
 
-            $SSHIcon = ":white_check_mark:"
+        $url = Get-GitHubAvatarLink `
+            -GitHubID $GitHubID `
+            -AvatarID $AvatarID
 
-            $SuccessCount++
+        #
+        # Format SERVERS:
+        # 10.7.236.196|ayoub|101
+        #
+
+        $server_parts = $SERVERS[$i] -split '\|'
+
+        $VmIP   = $server_parts[0]
+        $VmUser = $server_parts[1]
+        $VmId   = $server_parts[2]
+
+        $PveUrl = "https://$($PveHost):8006"
+
+        Write-Host ""
+        Write-Host `
+            "Verification SSH sur $VmUser@$VmIP ..." `
+            -ForegroundColor Yellow
+
+        try {
+
+            $SSHStatus = ssh `
+                -i ~/.ssh/b300098957@ramena `
+                -o ConnectTimeout=10 `
+                -o BatchMode=yes `
+                "$VmUser@$VmIP" `
+                "systemctl is-active ssh 2>/dev/null"
+
+            if ($LASTEXITCODE -eq 255) {
+                throw "Connexion SSH impossible"
+            }
+
+            $SSHStatus = $SSHStatus.Trim()
+
+            if ($SSHStatus -eq "active") {
+
+                $Status = ":white_check_mark:"
+
+                $SuccessCount++
+
+                Write-Host `
+                    "Étudiant $StudentID : SSH actif" `
+                    -ForegroundColor Green
+            }
+            else {
+
+                $Status = ":x:"
+
+                Write-Host `
+                    "Étudiant $StudentID : SSH inactif" `
+                    -ForegroundColor Red
+            }
+
+            $md += "| $Counter | ../$StudentID/README.md :point_right: $url | $VmUser@$VmIP | [$PveHost]($PveUrl) | $VmId | $Status |"
         }
-        else {
+        catch {
 
-            $SSHIcon = ":x:"
+            Write-Host `
+                "Étudiant $StudentID : SSH inaccessible" `
+                -ForegroundColor Red
 
+            $md += "| $Counter | ../$StudentID/README.md :point_right: $url | $VmUser@$VmIP | :no_entry: |"
         }
 
-        $md += "| $Counter | [$StudentID](../$StudentID/README.md) :point_right: $url | $AdminIP@$ServerIP | $SSHIcon |"
+        $Counter++
     }
-    catch {
-
-        Write-Host "Échec SSH vers $AdminIP@$ServerIP" -ForegroundColor Red
-
-        $md += "| $Counter | [$StudentID](../$StudentID/README.md) :point_right: $url | $AdminIP@$ServerIP | :no_entry:  |"
-    }
-
-    $Counter++
 }
 
 # --------------------------------------
@@ -142,7 +182,7 @@ $TotalStudents = $Counter - 1
 if ($TotalStudents -gt 0) {
 
     $Percentage = [math]::Round(
-        ($SuccessCount * 100) / $TotalStudents,
+        ($SuccessCount * 100.0) / $TotalStudents,
         2
     )
 }
@@ -151,7 +191,8 @@ else {
     $Percentage = 0
 }
 
-$md += "| :abacus: | `$\displaystyle\sum_{i=1}^{$TotalStudents} s_i$ = $SuccessCount :chart_with_upwards_trend: = $Percentage% | | |"
+$md += ""
+$md += "| :abacus: | $SuccessCount / $TotalStudents ($Percentage%) | | |"
 
 # --------------------------------------
 # Export
@@ -164,6 +205,14 @@ $md | Out-File `
     -Encoding utf8
 
 Write-Host ""
-Write-Host "README.md généré avec succès !" -ForegroundColor Green
-Write-Host "$SuccessCount / $TotalStudents étudiants ont tous les services AD actifs." -ForegroundColor Green
-Write-Host "Fichier : $OutputFile" -ForegroundColor Yellow
+Write-Host `
+    "README.md généré avec succès !" `
+    -ForegroundColor Green
+
+Write-Host `
+    "$SuccessCount / $TotalStudents étudiants ont SSH actif." `
+    -ForegroundColor Green
+
+Write-Host `
+    "Fichier : $OutputFile" `
+    -ForegroundColor Yellow
