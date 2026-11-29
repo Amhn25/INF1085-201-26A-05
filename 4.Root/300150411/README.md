@@ -238,3 +238,5 @@ La création d'un compte Linux personnel, son ajout dans Proxmox, l'attribution 
 L'authentification SSH avec une clé Ed25519 constitue également une bonne pratique pour sécuriser les connexions à distance.
 
 En conclusion, l'utilisation de comptes individuels permet d'améliorer la sécurité, la traçabilité et l'administration d'un environnement Proxmox. Le compte `root@pam` doit rester réservé aux opérations nécessitant les privilèges principaux du système.
+<image src=images/0099.png width=50% height=50% > </image>
+
