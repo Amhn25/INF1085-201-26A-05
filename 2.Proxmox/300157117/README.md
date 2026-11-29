@@ -58,8 +58,6 @@ Le serveur démarre sur la **clé USB** (menu **F11** → *USB Drive*). Le menu 
 
 L'installateur demande le **mot de passe administrateur `root`** (au moins 8 caractères) et une **adresse courriel** pour les alertes du serveur (échec de sauvegarde, etc.).
 
-<img src="images/05-mot-de-passe-root.jpg" width="55%" alt="Mot de passe root">
-
 Les autres écrans configurent :
 
 - 💽 le **disque cible** (le volume du contrôleur Smart Array) ;
