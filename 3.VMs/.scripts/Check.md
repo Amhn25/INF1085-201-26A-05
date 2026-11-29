@@ -1,4 +1,4 @@
-# Precision au 28-11-2026 16:22
+# Precision au 29-11-2026 08:48
 
 | Table des matieres | Description |
 |--------------------|-------------|
@@ -26,7 +26,7 @@
 | 7 | [300151449](../300151449/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231569522?s=460&v=4' width=20 height=20></image>](https://github.com/abderrahimalaoui) | ubuntu@10.7.236.167 | :white_check_mark: |
 | 8 | [300151496](../300151496/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/236670164?s=460&v=4' width=20 height=20></image>](https://github.com/anisouhocine) | anishcn@10.7.236.168 | :white_check_mark: |
 | 9 | [300151505](../300151505/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232939190?s=460&v=4' width=20 height=20></image>](https://github.com/300151505) | ubuntu@10.7.236.169 | :no_entry:  |
-| 10 | [300151609](../300151609/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231497021?s=460&v=4' width=20 height=20></image>](https://github.com/Ramzi34000) | ramzi@10.7.236.170 | :white_check_mark: |
+| 10 | [300151609](../300151609/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231497021?s=460&v=4' width=20 height=20></image>](https://github.com/Ramzi34000) | ramzi@10.7.236.170 | :no_entry:  |
 | 11 | [300151732](../300151732/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231499758?s=460&v=4' width=20 height=20></image>](https://github.com/nabil17581) | ubuntu@10.7.236.171 | :no_entry:  |
 | 12 | [300151781](../300151781/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/257377074?s=460&v=4' width=20 height=20></image>](https://github.com/lounesallouti) | ubuntu@10.7.236.172 | :white_check_mark: |
 | 13 | [300151835](../300151835/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/255944310?s=460&v=4' width=20 height=20></image>](https://github.com/benhammoucheliza928-eng) | ubuntu@10.7.236.173 | :no_entry:  |
@@ -50,4 +50,4 @@
 | 31 | [300157374](../300157374/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/255961683?s=460&v=4' width=20 height=20></image>](https://github.com/yanisna) | ubuntu@10.7.236.191 | :no_entry:  |
 | 32 | [300157416](../300157416/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232939450?s=460&v=4' width=20 height=20></image>](https://github.com/lounisyounes) | ubuntu@10.7.236.192 | :no_entry:  |
 | 33 | [300157424](../300157424/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/258873685?s=460&v=4' width=20 height=20></image>](https://github.com/MA-JID-06) | ubuntu@10.7.236.193 | :no_entry:  |
-| :abacus: | $\displaystyle\sum_{i=1}^{33} s_i$ = 9 :chart_with_upwards_trend: = 27.27% | | |
+| :abacus: | $\displaystyle\sum_{i=1}^{33} s_i$ = 8 :chart_with_upwards_trend: = 24.24% | | |
