@@ -13,17 +13,6 @@ Dans la partie pratique, je dois examiner les stockages disponibles sur le serve
 
 Je dois également déplacer le disque de ma machine virtuelle du stockage local-lvm vers le stockage NVMe `nvme-storage`, puis vérifier que la machine virtuelle fonctionne correctement après la migration.
 
-## 🖥️ Environnement
-
-| Élément | Information |
-|---|---|
-| Adresse IP | 10.7.236.197 |
-| Matricule | 300150411 |
-| Machine virtuelle | À identifier |
-| Stockage initial | À vérifier |
-| Nouveau stockage | nvme-storage |
-| Disque NVMe | À vérifier |
-
 ## 💽 Vérification du stockage Proxmox
 
 Pour commencer, j'ai prévu d'afficher les stockages disponibles sur le serveur avec la commande :
