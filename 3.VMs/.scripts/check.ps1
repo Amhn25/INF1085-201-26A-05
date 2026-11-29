@@ -158,16 +158,18 @@ for ($PveIndex = 0; $PveIndex -lt $WINDOWS_SERVERS.Count; $PveIndex++) {
                     -ForegroundColor Red
             }
 
-            $md += "| $Counter | [$StudentID](../$StudentID/README.md) :point_right: $url | $VmUser@$VmIP | [$PveHost]($PveUrl) | $VmId | $Status |"
         }
         catch {
+
+            $Status = ":no_entry:"
 
             Write-Host `
                 "Étudiant $StudentID : SSH inaccessible" `
                 -ForegroundColor Red
 
-            $md += "| $Counter | [$StudentID](../$StudentID/README.md) :point_right: $url | $VmUser@$VmIP | :no_entry: |"
         }
+
+        $md += "| $Counter | [$StudentID](../$StudentID/README.md) :point_right: $url | $VmUser@$VmIP | [$PveHost]($PveUrl) | $VmId | $Status |"
 
         $Counter++
     }
