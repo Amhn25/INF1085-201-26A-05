@@ -17,7 +17,6 @@ Je dois également déplacer le disque de ma machine virtuelle du stockage local
 
 | Élément | Information |
 |---|---|
-| Serveur Proxmox | server197 |
 | Adresse IP | 10.7.236.197 |
 | Matricule | 300150411 |
 | Machine virtuelle | À identifier |
