@@ -158,7 +158,7 @@ for ($PveIndex = 0; $PveIndex -lt $WINDOWS_SERVERS.Count; $PveIndex++) {
                     -ForegroundColor Red
             }
 
-            $md += "| $Counter | ../$StudentID/README.md :point_right: $url | $VmUser@$VmIP | [$PveHost]($PveUrl) | $VmId | $Status |"
+            $md += "| $Counter | [$StudentID](../$StudentID/README.md) :point_right: $url | $VmUser@$VmIP | [$PveHost]($PveUrl) | $VmId | $Status |"
         }
         catch {
 
@@ -166,7 +166,7 @@ for ($PveIndex = 0; $PveIndex -lt $WINDOWS_SERVERS.Count; $PveIndex++) {
                 "Étudiant $StudentID : SSH inaccessible" `
                 -ForegroundColor Red
 
-            $md += "| $Counter | ../$StudentID/README.md :point_right: $url | $VmUser@$VmIP | :no_entry: |"
+            $md += "| $Counter | [$StudentID](../$StudentID/README.md) :point_right: $url | $VmUser@$VmIP | :no_entry: |"
         }
 
         $Counter++
@@ -178,21 +178,8 @@ for ($PveIndex = 0; $PveIndex -lt $WINDOWS_SERVERS.Count; $PveIndex++) {
 # --------------------------------------
 
 $TotalStudents = $Counter - 1
+$md += Write-Summary -SuccessCount $SuccessCount -TotalCount $TotalStudents
 
-if ($TotalStudents -gt 0) {
-
-    $Percentage = [math]::Round(
-        ($SuccessCount * 100.0) / $TotalStudents,
-        2
-    )
-}
-else {
-
-    $Percentage = 0
-}
-
-$md += ""
-$md += "| :abacus: | $SuccessCount / $TotalStudents ($Percentage%) | | |"
 
 # --------------------------------------
 # Export
