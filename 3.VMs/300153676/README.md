@@ -1,21 +1,25 @@
-# Installation de la VM Ubuntu Server
+# Installation de ma VM Ubuntu Server
 
 Lyes Medjahed · 300153676 · Groupe 2
 
-## Installation
+## Installation et première connexion
 
-J’ai installé Ubuntu Server 24.04.3 LTS. La première capture montre l’installation du système sur le disque.
+J’ai terminé l’installation d’Ubuntu Server et ouvert une session avec le compte `lyes`. La console de la nouvelle VM affiche Ubuntu 24.04.3 LTS, le nom `ubuntu-300153676` et l’adresse `10.7.236.41` sur `ens18`.
 
-![Installation d’Ubuntu Server](images/installation.png)
+![Fin de l’installation Ubuntu](images/installation.png)
 
-## Première connexion
+![Première connexion sur la nouvelle VM](images/connexion.png)
 
-J’ai ouvert une session avec le compte `lyes` sur `ubuntuserver`. La console affiche l’adresse `10.7.237.162` pour l’interface `ens18`.
+## Adresse IP et passerelle
 
-![Session ouverte sur ubuntuserver](images/connexion.png)
+J’ai testé `10.7.236.174` avec `arping` avant de l’utiliser. Un premier essai a reçu une réponse. Un [second essai](../../6.Projects/300153676/images/journal-http.png) en a reçu zéro. Pendant la démonstration, `hostname -I` affichait toujours `10.7.236.41`. La configuration Netplan visible ci-dessous utilise DHCP. J’ai ensuite corrigé l’adresse IP. L’adresse finale et la passerelle restent à documenter.
 
-## Vérification de la VM 101
+![Premier essai de détection de doublon sur ens18](images/test-adresse.png)
 
-Le [contrôle du 3 décembre](../.scripts/Check.md) identifie ma VM 101 sur l’hôte Proxmox `10.7.236.198`. Il indique un échec de connexion SSH pour `ubuntuserver@10.7.236.174`.
+## Accès SSH du professeur
 
-Sur la capture ci-dessus, le compte ouvert est `lyes` et l’adresse affichée pour `ens18` est `10.7.237.162`. C’est l’adresse indiquée par le professeur au laboratoire. L’accès SSH à cette adresse, la passerelle et l’accès avec la clé du professeur restent à vérifier.
+J’ai ajouté la clé publique du professeur dans `~lyes/.ssh/authorized_keys`. Après correction du fichier Netplan, `netplan generate` termine sans erreur et `systemctl is-active ssh` affiche `active`. L’empreinte affichée par `ssh-keygen` correspond à la clé publiée dans les [consignes du labo](../README.md).
+
+![Service SSH actif et empreinte de la clé installée pour lyes](images/cle-prof.png)
+
+Le [contrôle du cours](../.scripts/Check.md) cible `ubuntuserver@10.7.236.174`. L’ancienne VM était documentée à `10.7.237.162`, adresse indiquée au laboratoire. Le compte et l’adresse à utiliser pour la correction de la nouvelle VM restent à confirmer.
