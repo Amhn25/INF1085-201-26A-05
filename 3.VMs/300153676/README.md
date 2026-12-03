@@ -14,12 +14,8 @@ J’ai ouvert une session avec le compte `lyes` sur `ubuntuserver`. La console a
 
 ![Session ouverte sur ubuntuserver](images/connexion.png)
 
-## Configuration demandée au laboratoire
+## Vérification de la VM 101
 
-| Paramètre | Valeur indiquée dans la fiche du groupe 2 |
-| --- | --- |
-| Hôte Proxmox | `10.7.236.198` |
-| Adresse attribuée à ma VM | `10.7.236.174` |
-| Compte pour la connexion SSH | `ubuntu` |
+Le [contrôle du 3 décembre](../.scripts/Check.md) identifie ma VM 101 sur l’hôte Proxmox `10.7.236.198`. Il indique un échec de connexion SSH pour `ubuntuserver@10.7.236.174`.
 
-Il reste à vérifier sur Proxmox le numéro de cette VM et son rattachement à l’hôte du groupe. L’adresse affichée dans la console diffère de l’adresse attribuée. L’accès SSH à `ubuntu@10.7.236.174` avec la clé du professeur reste à confirmer.
+Sur la capture ci-dessus, le compte ouvert est `lyes` et l’adresse affichée pour `ens18` est `10.7.237.162`. C’est l’adresse indiquée par le professeur au laboratoire. L’accès SSH à cette adresse, la passerelle et l’accès avec la clé du professeur restent à vérifier.

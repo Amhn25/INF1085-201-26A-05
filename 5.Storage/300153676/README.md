@@ -14,4 +14,12 @@ Lyes Medjahed · 300153676 · Groupe 2
 
 ## Vérification du déplacement
 
-Sur le serveur du groupe, identifier sa VM dans `qm list`, puis relever son disque dans `qm config <VMID>` avant et après le déplacement. Le disque actif doit être rattaché à `nvme-storage`. Comparer les listes de volumes de la VM sur `nvme-storage` et `local-lvm` pour vérifier si un ancien volume occupe encore de la place. Les mesures avant et après restent à relever.
+Le [contrôle du 3 décembre](../.scripts/Check.md) situe la VM 101 sur `nvme-storage` sur l’hôte `10.7.236.198`. Le [tableau du groupe 2](../.scripts/Participation-group2.md) signale que l’espace sur `local-lvm` reste à libérer.
+
+Pour identifier le volume encore présent, comparer les disques rattachés à la VM avec les volumes des deux stockages sur l’hôte Proxmox.
+
+```bash
+qm config 101
+pvesm list nvme-storage --vmid 101
+pvesm list local-lvm --vmid 101
+```
