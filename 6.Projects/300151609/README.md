@@ -54,7 +54,8 @@ flowchart LR
 Le navigateur communique avec Caddy en HTTPS. Caddy transmet ensuite les requêtes à Vaultwarden sur le réseau interne du projet Docker.
 
 Vaultwarden ne publie pas directement son port HTTP sur la VM. Seul Caddy expose les ports nécessaires :
-
+<image src=images/Screenshot%201.png
+ width=100% height=50% > </image>
 | Port | Utilisation |
 | --- | --- |
 | `80/tcp` | Redirection HTTP vers HTTPS |
