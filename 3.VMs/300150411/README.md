@@ -2,7 +2,7 @@
 # Création d’une VM Ubuntu sur Proxmox
 1. Connexion
 Je me connecte à Proxmox :
-ssh root@10.7.237.200
+ssh root@10.7.236.163
 # 2. Vérification
 Je vérifie les VM et les ISO disponibles :
 qm list
