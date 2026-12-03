@@ -113,6 +113,3 @@ sudo systemctl restart prometheus             # redémarrer Prometheus
 sudo systemctl status prometheus              # vérifier Prometheus
 ```
 
-## ⚠️ Pour que les images s'affichent sur GitHub
-
-Le fichier `README.md` doit être à la **racine du dépôt** et le dossier `images/` (avec les 6 fichiers `.png`) doit être téléversé **au même niveau**, avec exactement les mêmes noms (minuscules, sans espaces). Si seules les légendes s'affichent sans les images, c'est que le dossier `images/` n'a pas été poussé sur GitHub.
