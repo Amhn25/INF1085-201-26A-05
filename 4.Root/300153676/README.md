@@ -10,4 +10,4 @@ Le labo demande un compte Linux personnel enregistré dans le domaine PAM de Pro
 | `pveum user list` | Entrée B300153676@pam |
 | `pveum acl list` | Rôle Administrator associé au compte sur / |
 
-Le test de connexion se fait depuis le poste étudiant avec `ssh B300153676@10.7.236.198`. L’existence du compte, ses droits et le test par clé restent à confirmer au labo.
+Le test de connexion se fait depuis le poste étudiant avec `ssh B300153676@10.7.236.198`. Le [contrôle du 3 décembre](../.scripts/Check.md) a trouvé mon compte Proxmox sur cet hôte. Le rôle Administrator et la connexion SSH par clé avec ce compte restent à vérifier.
