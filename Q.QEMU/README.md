@@ -55,10 +55,10 @@ qm create 🆔 \
 
 ---
 
-## Créer le disque virtuel de 20 Go sur le NVMe
+## Créer le disque virtuel de 40 Go sur le NVMe
 
 ```bash
-qm set 🆔 --scsi0 nvme-storage:20
+qm set 🆔 --scsi0 nvme-storage:40
 ```
 
 ---
