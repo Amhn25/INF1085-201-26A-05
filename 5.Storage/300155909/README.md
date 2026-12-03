@@ -26,7 +26,7 @@ lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS
 
 > **Important :** le disque NVMe étant déjà utilisé, nous n'avons pas créé de nouvelle table de partitions ni exécuté `pvcreate`, `vgcreate` ou `lvcreate`. Ces opérations auraient pu endommager les données existantes.
 
-📷 **Capture à ajouter :** résultat de `lsblk` montrant les disques et la partition NVMe.
+![Disques et partitions](images/01-disques.png)
 
 ## 2. Vérification des stockages Proxmox
 
@@ -45,7 +45,7 @@ nvme-storage  lvmthin  active       999956480    108095295        891861184  10.
 
 Le stockage `nvme-storage` existait déjà et était actif. Il n'a donc pas été nécessaire de l'ajouter à nouveau.
 
-📷 **Capture à ajouter :** résultat de `pvesm status`.
+![Stockages Proxmox](images/02-stockages.png)
 
 ## 3. Identification de la VM et de son disque
 
@@ -93,7 +93,7 @@ adding source volume 'local-lvm:vm-102-disk-0' as 'unused0' to config
 
 Le déplacement s'est terminé avec succès. L'ancien volume a été conservé dans la configuration comme `unused0`. Il n'est pas une sauvegarde à jour ; il ne faut pas le supprimer sans vérification et autorisation.
 
-📷 **Capture à ajouter :** fin du déplacement montrant `Completed successfully`.
+![Déplacement et vérifications](images/03-deplacement.png)
 
 ## 6. Vérification après le déplacement
 
@@ -155,7 +155,7 @@ Le statut confirme que Proxmox indique la VM en marche. Un test des applications
 
 ## 8. Captures d'écran
 
-Le dossier `images/` est prévu pour les captures. Les captures n'ont pas été fournies et ne sont donc pas incluses dans cette version.
+Les captures du laboratoire sont enregistrées dans le dossier `images/` et affichées dans les sections correspondantes.
 
 Pour ajouter une capture :
 
