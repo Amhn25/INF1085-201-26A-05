@@ -29,15 +29,21 @@ Les deux blocs d'alimentation du serveur HP sont retirés afin d'identifier les 
 
 *Retrait des deux blocs d'alimentation HP.*
 
+![Deux blocs d’alimentation HP à côté du châssis](images/01-alimentations.png)
+
 ### 💽 Étape 2 — Retrait des disques durs
 
 Les trois disques durs sont retirés des baies hot-swap situées à l'avant du serveur.
 
 *Retrait des trois disques durs SAS hot-swap.*
 
+![Trois disques SAS retirés du serveur](images/02-disques-sas.png)
+
 Un des disques est ensuite examiné afin d'identifier ses caractéristiques.
 
 *Disque dur SAS 15K d'une capacité de 146 Go.*
+
+![Étiquette du tiroir indiquant SAS 15K et 146 Go](images/03-etiquette-disque.png)
 
 ### 🧠 Étape 3 — Retrait des barrettes RAM
 
@@ -50,6 +56,8 @@ Les barrettes de mémoire RAM sont retirées de leurs emplacements afin d'identi
 Après le retrait du système de refroidissement, un des processeurs est retiré de son socket.
 
 *Retrait d'un processeur Intel Xeon cadencé à 2,53 GHz.*
+
+![Processeur Intel retiré du serveur](images/04-processeur.png)
 
 ### 💾 Étape 5 — Identification du module de mémoire cache
 
@@ -78,6 +86,8 @@ Pendant le démarrage, la touche **F9** permet d'accéder à l'utilitaire de con
 
 *Écran de démarrage du serveur et accès au BIOS avec F9.*
 
+![Écran POST affichant un Xeon E5540 à 2,53 GHz et 16 Go de RAM](images/05-demarrage-post.png)
+
 #### 🔍 Vérification des processeurs
 
 Dans le ROM-Based Setup Utility, le serveur indique que le deuxième processeur n'est pas installé.
@@ -97,11 +107,15 @@ La configuration utilisée pour ce test est :
 
 Le serveur affiche **16384 MB Memory Configured** et détecte correctement **Processor 1** et **Processor 2**. ✅
 
+![BIOS affichant deux processeurs à 2,53 GHz et 16 384 Mo de mémoire](images/06-bios.png)
+
 ## 💽 Partie 3 — Configuration du stockage RAID
 
 ### 🛠️ Étape 8 — Accès au HP Array Configuration Utility
 
 L'utilitaire de configuration du contrôleur RAID est utilisé pour préparer les trois disques SAS.
+
+![Menu de configuration du contrôleur HP Smart Array P410i](images/07-menu-raid.png)
 
 Le menu permet notamment de :
 
@@ -126,6 +140,8 @@ Le RAID 5 répartit les données et les informations de parité entre plusieurs 
 ### 💾 Étape 11 — Sauvegarde de la configuration RAID
 
 La configuration sélectionnée est vérifiée avant d'être enregistrée.
+
+![Écran de confirmation du RAID 5 de 273,4 Go avant l’enregistrement](images/08-configuration-raid5.png)
 
 La touche **F8** permet de sauvegarder la nouvelle configuration.
 
