@@ -156,5 +156,5 @@ Le compte `root` doit rester réservé aux opérations qui le nécessitent.
 La capture d'écran ci-dessous montre l'interface Proxmox ouverte avec le
 compte personnel `B300155909@pam`.
 
-**\[Insérer ici une seule capture d'écran de la connexion réussie à
-Proxmox.\]**
+La capture d’écran de la connexion réussie est disponible dans le dépôt GitHub sous le nom `proxmox-login-success.png`.
+
