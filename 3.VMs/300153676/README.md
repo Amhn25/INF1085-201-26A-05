@@ -10,7 +10,7 @@ J’ai terminé l’installation d’Ubuntu Server et ouvert une session avec le
 
 ![Première connexion sur la nouvelle VM](images/connexion.png)
 
-## Adresse IP et passerelle
+## Vérification initiale en DHCP
 
 J’ai testé `10.7.236.174` avec `arping` avant de l’utiliser. Un premier essai a reçu une réponse. Un [second essai](../../6.Projects/300153676/images/journal-http.png) en a reçu zéro. Pendant la démonstration, `hostname -I` affichait toujours `10.7.236.41`. La configuration Netplan visible ci-dessous utilise DHCP. La vérification suivante montre l’adresse utilisée par la VM et la route par défaut fournie par DHCP.
 
@@ -21,9 +21,15 @@ $ ip route show default
 default via 10.7.237.1 dev ens18 proto dhcp src 10.7.236.41 metric 100
 ```
 
-L’adresse observée sur `ens18` est `10.7.236.41/23` et la passerelle est `10.7.237.1`. Le test `arping` sur `10.7.236.174` vérifie si un équipement répond à cette adresse sans modifier la configuration de la VM.
+Avant le passage en IP statique, l’adresse observée sur `ens18` était `10.7.236.41/23` et la passerelle est `10.7.237.1`. Le test `arping` sur `10.7.236.174` vérifie si un équipement répond à cette adresse sans modifier la configuration de la VM.
 
 ![Premier essai de détection de doublon sur ens18](images/test-adresse.png)
+
+## Adresse statique et connexion depuis Windows
+
+J’ai désactivé DHCP dans Netplan et accepté la configuration avec `sudo netplan try`. Depuis Windows PowerShell, je me suis connecté avec `ssh lyes@10.7.236.174`. La VM répond sous le nom `ubuntu-300153676`. L’interface `ens18` affiche `10.7.236.174/23` et la route par défaut passe par `10.7.237.1` avec `proto static`.
+
+![Connexion SSH depuis PowerShell et vérification de l’adresse statique et de la passerelle](images/ssh-ip-statique.png)
 
 ## Accès SSH du professeur
 
@@ -31,4 +37,4 @@ J’ai ajouté la clé publique du professeur dans `~lyes/.ssh/authorized_keys`.
 
 ![Service SSH actif et empreinte de la clé installée pour lyes](images/cle-prof.png)
 
-Le [contrôle du cours](../.scripts/Check.md) cible `ubuntuserver@10.7.236.174`. L’ancienne VM était documentée à `10.7.237.162`, adresse indiquée au laboratoire. Le compte et l’adresse à utiliser pour la correction de la nouvelle VM restent à confirmer.
+Le [contrôle du cours](../.scripts/Check.md) cible `ubuntuserver@10.7.236.174`. La capture valide la connexion par mot de passe avec le compte `lyes`. La connexion par clé avec le compte `ubuntuserver` reste à vérifier.
