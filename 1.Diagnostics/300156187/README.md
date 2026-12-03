@@ -156,7 +156,7 @@ Une fois le RAID 5 sélectionné (et validé sans erreur), le système affiche u
 
   <img src="images/figure9.jpg" alt="Figure 9" width="60%">
 
-  <p><em>Figure 9 — Confirmation de la configuration (F8 pour enregistrer, Échap pour annuler).</em></p>
+  <p><em>Figure 8 — Confirmation de la configuration (F8 pour enregistrer, Échap pour annuler).</em></p>
 
 </div>
 
