@@ -163,8 +163,7 @@ Pour ajouter une capture :
 2. Ajouter une ligne dans la section correspondante du présent fichier :
 
 ```markdown
-![Disques et partitions](images/01-disques.png)
-```
+
 
 Ne pas inclure de mots de passe, clés privées ou données d'autres utilisateurs dans les captures.
 
