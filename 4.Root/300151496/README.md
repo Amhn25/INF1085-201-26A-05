@@ -7,6 +7,11 @@
 **Serveur :** 10.7.236.197 (serveur Proxmox dédié du groupe)
 **VM créée :** 100 — `AnisHcn` (Ubuntu Server 24.04.5)  [10.7.236.168]
 
+> **Correction du 3 décembre 2026 — remarque du professeur « PVE ACL non créé » :**
+> l'utilisateur Proxmox `B300151496@pam` a maintenant ses droits Administrator
+> sur le serveur. ACL créée avec
+> `pveum acl modify / -user B300151496@pam -role Administrator -propagate 1`,
+> vérifiée avec `pveum acl list`. Détails en section 11.
 
 ---
 
@@ -177,7 +182,44 @@ ssh-keygen -l -f ~/.ssh/authorized_keys
 
 ## 10. Conclusion
 
-La VM **100 (`AnisHcn`)** est opérationnelle : Ubuntu Server 24.04.5 installé, démarrage sur disque, serveur SSH actif (adresse `10.7.236.238`, utilisateur `anishcn`) et clé publique du professeur installée pour la correction. Les difficultés rencontrées (téléchargement de l'ISO, redémarrage sur l'ISO, processus bloqué, serveur SSH manquant) ont toutes été résolues sans réinstallation.
+La VM **100 (`AnisHcn`)** est opérationnelle : Ubuntu Server 24.04.5 installé, démarrage sur disque, serveur SSH actif (adresse `10.7.236.238`, utilisateur `anishcn`) et clé publique du professeur installée pour la correction. Les difficultés rencontrées (téléchargement de l'ISO, redémarrage sur l'ISO, processus bloqué, serveur SSH manquant) ont toutes été résolues sans réinstallation. L'utilisateur Proxmox `B300151496@pam` dispose des droits Administrator sur le serveur (ACL créée le 3 décembre 2026, voir section 11).
+
+## 11. Utilisateur Proxmox et permissions (ACL)
+
+Pour administrer le serveur Proxmox, un utilisateur personnel a été créé
+le 15 octobre 2026 :
+
+```bash
+pveum user add B300151496@pam
+```
+
+L'utilisateur avait d'abord été créé par erreur dans le domaine `@pve`,
+puis supprimé et recréé dans le domaine `@pam` :
+
+```bash
+pveum user delete B300151496@pve
+pveum user add B300151496@pam
+```
+
+Le domaine `@pam` est le bon choix : c'est le domaine des comptes du
+serveur (authentification PAM), alors que `@pve` est le domaine interne
+de Proxmox. Pour un utilisateur `@pam`, on ne définit pas de mot de
+passe avec `pveum passwd`.
+
+Un utilisateur sans permissions ne peut rien faire sur Proxmox : il faut
+lui donner des droits avec une ACL (liste de contrôle d'accès). Cette
+étape manquait — remarque du professeur : « PVE ACL non créé ». Elle a
+été faite le 3 décembre 2026 :
+
+```bash
+pveum acl modify / -user B300151496@pam -role Administrator -propagate 1
+```
+
+Vérification avec `pveum acl list` : la ligne
+`/ | Administrator | user | B300151496@pam | 1` apparaît, comme pour
+les autres étudiants du groupe.
+
+![ACL de B300151496@pam](images/acl-b300151496.png)
 
 ## Annexe — Récapitulatif des commandes clés
 
@@ -213,16 +255,13 @@ echo 'CLE_PUBLIQUE_DU_PROFESSEUR' >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/
 ssh-keygen -l -f ~/.ssh/authorized_keys
 ```
 
+```bash
 # Dans la VM : installation du serveur SSH
 sudo apt update && sudo apt install -y openssh-server && sudo systemctl enable --now ssh
 
-# Dans le Shell de notre serveur :
-
-pveum user add B300151496@pve
-
-pveum passwd B300151496@pve
-
-pveum user list 
-
-<image src=images/image.png width=50% height=50% > </image>
-
+# Dans le Shell du serveur : utilisateur Proxmox et permissions (ACL)
+pveum user add B300151496@pam
+pveum user list
+pveum acl modify / -user B300151496@pam -role Administrator -propagate 1
+pveum acl list
+```
