@@ -54,8 +54,7 @@ flowchart LR
 Le navigateur communique avec Caddy en HTTPS. Caddy transmet ensuite les requêtes à Vaultwarden sur le réseau interne du projet Docker.
 
 Vaultwarden ne publie pas directement son port HTTP sur la VM. Seul Caddy expose les ports nécessaires :
-<image src=images/Screenshot%201.png
- width=100% height=50% > </image>
+
 | Port | Utilisation |
 | --- | --- |
 | `80/tcp` | Redirection HTTP vers HTTPS |
@@ -108,7 +107,8 @@ Le certificat racine public de Caddy a été exporté, puis copié vers Windows 
 L'autorité a ensuite été approuvée dans le magasin de certificats de **l'utilisateur Windows courant**, ce qui a permis l'accès au service dans le navigateur. Cette opération établit une confiance envers les certificats émis par cette AC ; elle doit être effectuée uniquement sur un poste autorisé.
 
 La clé privée de l'autorité de certification reste sur la VM et n'est jamais nécessaire sur le poste client.
-
+<image src=images/Screenshot%201.png
+ width=100% height=50% > </image>
 ## Gestion des données
 
 Les données sont stockées dans des répertoires de la VM montés dans les conteneurs :
@@ -179,6 +179,8 @@ Les mesures suivantes sont indispensables pour poursuivre l'utilisation du servi
 
 Le périmètre ne comprend pas de serveur SMTP, de jeton d'administration, de haute disponibilité ni de sauvegarde automatisée.
 
+<image src=images/Screenshot%202.png
+ width=100% height=50% > </image>
 ### Contrôles restant à confirmer
 
 - [ ] Création du premier compte et fermeture effective des inscriptions.
