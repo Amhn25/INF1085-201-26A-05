@@ -3,7 +3,7 @@
 **Anis Benabbas · 300150477 · Groupe 1**  
 INF1085 — Administration Linux · Collège Boréal
 
-J’ai déplacé le disque système de ma VM Ubuntu de `local-lvm` vers `nvme-storage` sur le nœud `server197`. Après le redémarrage, j’ai confirmé que le système de fichiers racine était monté et que l’interface réseau utilisait toujours l’adresse prévue.
+J’ai déplacé le disque système de ma VM Ubuntu de `local-lvm` vers `nvme-storage` sur le nœud `server197`. Après le redémarrage, j’ai confirmé que le système de fichiers racine était monté et que l’interface réseau utilisait toujours l’adresse prévue. J’ai ensuite supprimé l’ancien volume pour libérer l’espace qu’il occupait sur `local-lvm`.
 
 | Paramètre | Avant | Après |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ J’ai déplacé le disque système de ma VM Ubuntu de `local-lvm` vers `nvme-st
 
 ## 1. Vérifier la source et la destination
 
-Dans le Shell de `server197`, j’ai vérifié l’emplacement du disque et la disponibilité du stockage de destination. `pvesm status` affichait `nvme-storage` comme **actif**, de type **LVM-Thin**, avec environ **874 Gio libres**.
+Dans le shell de `server197`, j’ai vérifié l’emplacement du disque et la disponibilité du stockage de destination. `pvesm status` affichait `nvme-storage` comme **actif**, de type **LVM-Thin**, avec environ **874 Gio libres**.
 
 ```bash
 qm config 111 | grep '^scsi0:'
@@ -23,7 +23,7 @@ pvesm status
 
 ## 2. Déplacer le disque système
 
-J’ai déplacé `scsi0` vers `nvme-storage` avec l’option `--delete 0` pour conserver le volume source comme disque inutilisé après la migration. La vérification a confirmé que le disque actif de la VM se trouve sur le NVMe.
+J’ai déplacé `scsi0` vers `nvme-storage` avec l’option `--delete 0` pour conserver le volume source comme disque inutilisé après la migration. La vérification a confirmé que le disque actif de la VM se trouvait sur le NVMe.
 
 ```bash
 qm move_disk 111 scsi0 nvme-storage --delete 0
@@ -43,6 +43,22 @@ Depuis la console Proxmox de la VM 111, j’ai vérifié le nom d’hôte, le mo
 | `ip -br -4 addr show ens18` | `ens18` active, avec `10.7.236.194/23` |
 
 ![Nom d’hôte, montage de la racine et adresse IPv4 après redémarrage](images/03-verification-ubuntu.png)
+
+## 4. Libérer `local-lvm` pour la VM 111
+
+Après avoir vérifié le démarrage d’Ubuntu et ouvert une session, j’ai sélectionné **Disque inutilisé 0** dans **VM 111 → Matériel**. J’ai vérifié que cette ligne correspondait à `local-lvm:vm-111-disk-0`, puis j’ai supprimé ce volume. Le disque système `scsi0` est resté sur `nvme-storage`.
+
+![Configuration matérielle de la VM 111 après la suppression de l’ancien volume](images/storage-vm111-apres.png)
+
+Dans le shell de `server197`, j’ai ensuite vérifié les volumes de la VM 111 sur `local-lvm` :
+
+```bash
+pvesm list local-lvm --vmid 111
+```
+
+La commande a affiché uniquement l’en-tête du tableau. Aucun volume de la VM 111 ne reste sur `local-lvm`. Cette vérification porte sur la VM 111 du nœud partagé `server197`.
+
+![Liste des volumes sur local-lvm filtrée pour la VM 111](images/storage-vm111-verification.png)
 
 ## Questions de réflexion
 
