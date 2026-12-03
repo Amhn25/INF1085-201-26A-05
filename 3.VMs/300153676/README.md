@@ -12,7 +12,16 @@ J’ai terminé l’installation d’Ubuntu Server et ouvert une session avec le
 
 ## Adresse IP et passerelle
 
-J’ai testé `10.7.236.174` avec `arping` avant de l’utiliser. Un premier essai a reçu une réponse. Un [second essai](../../6.Projects/300153676/images/journal-http.png) en a reçu zéro. Pendant la démonstration, `hostname -I` affichait toujours `10.7.236.41`. La configuration Netplan visible ci-dessous utilise DHCP. J’ai ensuite corrigé l’adresse IP. L’adresse finale et la passerelle restent à documenter.
+J’ai testé `10.7.236.174` avec `arping` avant de l’utiliser. Un premier essai a reçu une réponse. Un [second essai](../../6.Projects/300153676/images/journal-http.png) en a reçu zéro. Pendant la démonstration, `hostname -I` affichait toujours `10.7.236.41`. La configuration Netplan visible ci-dessous utilise DHCP. La vérification suivante montre l’adresse utilisée par la VM et la route par défaut fournie par DHCP.
+
+```text
+$ ip -4 -br addr show ens18
+ens18            UP             10.7.236.41/23 metric 100
+$ ip route show default
+default via 10.7.237.1 dev ens18 proto dhcp src 10.7.236.41 metric 100
+```
+
+L’adresse observée sur `ens18` est `10.7.236.41/23` et la passerelle est `10.7.237.1`. Le test `arping` sur `10.7.236.174` vérifie si un équipement répond à cette adresse sans modifier la configuration de la VM.
 
 ![Premier essai de détection de doublon sur ens18](images/test-adresse.png)
 
