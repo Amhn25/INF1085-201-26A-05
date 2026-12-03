@@ -1,23 +1,46 @@
+
 # Installation de ma VM Ubuntu Server
 
 Lyes Medjahed · 300153676 · Groupe 2
 
 ## Installation et première connexion
 
-J’ai terminé l’installation d’Ubuntu Server et ouvert une session avec le compte `lyes`. Au premier démarrage, la console affichait Ubuntu 24.04.3 LTS, le nom `ubuntu-300153676` et l’adresse `10.7.236.41` sur `ens18`.
+J’ai installé Ubuntu Server 24.04.3 LTS sur ma VM 104, nommée ubuntu-300153676.
 
-![Fin de l’installation Ubuntu](images/installation.png)
+![Installation Ubuntu](images/installation.png)
 
-## Adresse statique et connexion depuis Windows
+## Adresse IP statique
 
-J’ai désactivé DHCP dans Netplan et accepté la configuration avec `sudo netplan try`. Depuis Windows PowerShell, je me suis connecté avec `ssh lyes@10.7.236.174`. La VM répond sous le nom `ubuntu-300153676`. L’interface `ens18` affiche `10.7.236.174/23` et la route par défaut passe par `10.7.237.1` avec `proto static`.
+J’ai configuré une adresse IP statique avec Netplan.
 
-![Connexion SSH depuis PowerShell et vérification de l’adresse statique et de la passerelle](images/ssh-ip-statique.png)
+- Adresse IP : 10.7.236.174/23
+- Passerelle : 10.7.237.1
+- Interface : ens18
+
+![Vérification de l'adresse statique](images/ssh-ip-statique.png)
 
 ## Accès SSH du professeur
 
-J’ai ajouté la clé publique du professeur dans `~lyes/.ssh/authorized_keys`. Après correction du fichier Netplan, `netplan generate` termine sans erreur et `systemctl is-active ssh` affiche `active`. L’empreinte affichée par `ssh-keygen` correspond à la clé publiée dans les [consignes du labo](../README.md).
+J’ai créé le compte ubuntuserver et installé la clé publique du professeur dans :
 
-![Service SSH actif et empreinte de la clé installée pour lyes](images/cle-prof.png)
+`/home/ubuntuserver/.ssh/authorized_keys`
 
-Le [contrôle du cours](../.scripts/Check.md) cible `ubuntuserver@10.7.236.174`. La capture valide la connexion par mot de passe avec le compte `lyes`. La connexion par clé avec le compte `ubuntuserver` reste à vérifier.
+Les permissions du dossier .ssh sont 700 et celles du fichier authorized_keys sont 600.
+
+Le service SSH est actif et l’empreinte de la clé correspond à celle du professeur.
+
+![Clé SSH du professeur](images/cle-prof-ubuntuserver.png)
+
+## Vérification de la connexion SSH
+
+Depuis Windows PowerShell, je me suis connecté avec la commande :
+
+`ssh ubuntuserver@10.7.236.174`
+
+![Connexion SSH réussie](images/connexion-ubuntuserver.png)
+
+## Résultat
+
+La VM 104 est opérationnelle avec une adresse IP statique. Le compte ubuntuserver est accessible par SSH avec un mot de passe et la clé publique du professeur est installée.
+
+La validation de la connexion par clé privée du professeur reste à confirmer.
