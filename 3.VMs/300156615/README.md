@@ -1,91 +1,91 @@
-# Création d'une VM sur Proxmox : walid (300156615)
+# Création d'une VM sur Proxmox : 300156615
 
 **Cours :** INF1085, Administration Linux
 **Serveur :** server46 (10.7.236.199), Proxmox VE 9.2.2
-**VM visée :** 184, nommée walid
+**VM :** Kali Linux, VMID 300156615, adresse 10.7.236.184
 
 ## 1. Accès au serveur
 
-Le serveur Proxmox n'est pas joignable depuis le Wi-Fi général du collège. Avec l'adresse 10.7.140.81, le ping vers la passerelle (10.7.237.1) et vers le serveur (10.7.236.199) expirait, et `Test-NetConnection` sur le port 22 répondait `TcpTestSucceeded : False`.
-
-Après m'être connecté au Wi-Fi du laboratoire, mon PC a reçu l'adresse 10.7.236.153 (passerelle 10.7.237.1). Le test du port 22 est passé à `True` et SSH a fonctionné.
+Le serveur Proxmox n'est pas joignable depuis le Wi-Fi général du collège. Avec l'adresse 10.7.140.81, le ping vers 10.7.236.199 expirait et `Test-NetConnection` sur le port 22 répondait `TcpTestSucceeded : False`. Après connexion au Wi-Fi du laboratoire, mon PC a reçu une adresse en 10.7.236.x et le port 22 a répondu.
 
 | Situation | Adresse du PC | Accès au serveur |
 |---|---|---|
 | Wi-Fi général | 10.7.140.81 | Non (délai dépassé) |
-| Wi-Fi du laboratoire | 10.7.236.153 | Oui |
-
-J'ai aussi créé une paire de clés SSH (`ssh-keygen -t ed25519`) pour l'accès aux VM.
+| Wi-Fi du laboratoire | 10.7.236.x | Oui |
 
 ## 2. Inventaire du serveur
 
-J'ai utilisé le terminal intégré de l'interface web (`https://10.7.236.199:8006`, domaine Linux PAM) pour inspecter le serveur.
+J'ai utilisé le terminal intégré de l'interface web (`https://10.7.236.199:8006`) pour inspecter le serveur.
 
 ![Terminal Proxmox](images/01-shell-proxmox.jpeg)
 
 ![qm list et ISO disponibles](images/03-qm-list-iso.png)
 
-- `qm list` : le serveur héberge déjà des VM d'autres étudiants (identifiants 100 à 109). L'identifiant 184 est libre.
-- `pvesm status` : deux stockages, `local` (répertoire) et `local-lvm` (LVM-thin).
-- `pvesm list local --content iso` : deux ISO disponibles, Kali Linux 2026.2 et Ubuntu Server 24.04.3.
-
 ![Vue Datacenter](images/04-datacenter-vms.png)
 
-## 3. Première tentative : template cloud-init (VM 9000)
+- `qm list` : le serveur héberge des VM d'autres étudiants.
+- `pvesm status` : deux stockages, `local` et `local-lvm`.
+- `pvesm list local --content iso` : ISO Kali Linux 2026.2 et Ubuntu Server 24.04.3.
 
-J'ai d'abord suivi la méthode du cours : télécharger l'image cloud Ubuntu 22.04 (694 Mo, téléchargée en 18 secondes) puis créer un template, la VM 9000 (`ubuntu-jammy-template`).
+## 3. Création de la VM Kali Linux
 
-![VM 9000](images/02-template-9000.jpeg)
+J'ai créé la VM 300156615 dans l'interface web (Create VM) à partir de l'ISO Kali, avec le type de processeur `kvm64` pour éviter l'erreur de compatibilité du vieux processeur. Après l'installation, j'ai retiré l'ISO et réglé le démarrage sur le disque (`scsi0`).
 
-| Élément | Valeur |
-|---|---|
-| Mémoire | 2 Gio |
-| Processeurs | 2 (1 socket, 2 cœurs) |
-| BIOS / machine | SeaBIOS / i440fx |
-| Contrôleur SCSI | VirtIO SCSI |
-| Disque (scsi0) | local-lvm:vm-9000-disk-0, 2252 Mo |
-| Réseau (net0) | VirtIO, bridge vmbr0 |
+![Disque et partitions](images/06-kali-disque.png)
 
-## 4. Problèmes rencontrés et solutions
+Le système est installé sur `/dev/sda1` (disque `sda` d'environ 45 Go).
+
+## 4. Adresse IP fixe 10.7.236.184
+
+L'adresse reçue au départ venait du DHCP (10.7.236.41 sur `eth0`).
+
+![Réseau DHCP et connexion NetworkManager](images/07-kali-reseau-dhcp.png)
+
+Sur Kali, la connexion s'appelle `Wired connection 1`. Commandes utilisées :
+
+`sudo nmcli connection modify "Wired connection 1" ipv4.method manual ipv4.addresses 10.7.236.184/23 ipv4.gateway 10.7.237.1 ipv4.dns 8.8.8.8`
+
+`sudo nmcli connection up "Wired connection 1"`
+
+![Erreur nmcli](images/08-nmcli-erreur.png)
+
+![Commande nmcli correcte](images/09-nmcli-modify.png)
+
+![Connexion activée](images/10-nmcli-ok.png)
+
+![Tests réseau](images/11-kali-pings.png)
+
+Résultat : `eth0` en 10.7.236.184/23. Le ping vers la passerelle 10.7.237.1 répond sans perte et celui vers 8.8.8.8 répond, donc Internet fonctionne.
+
+## 5. Serveur SSH et clé du professeur
+
+J'ai installé et activé le serveur SSH (`sudo apt install openssh-server`, `sudo systemctl enable --now ssh`). Le service est actif et écoute sur le port 22.
+
+Depuis mon PC, la connexion SSH a d'abord échoué avec l'avertissement `REMOTE HOST IDENTIFICATION HAS CHANGED`, parce qu'une ancienne VM avait la même adresse.
+
+![Avertissement SSH](images/12-ssh-hostkey.png)
+
+Solution : `ssh-keygen -R 10.7.236.184`, puis nouvelle connexion.
+
+![Connexion SSH à Kali](images/13-ssh-kali.png)
+
+J'ai ensuite déposé la clé publique du professeur dans `~/.ssh/authorized_keys` (permissions 700 sur `.ssh` et 600 sur le fichier) et vérifié son empreinte.
+
+![Clé du professeur](images/14-cle-prof.png)
+
+Connexion pour le professeur : `ssh walid@10.7.236.184`. Il doit d'abord exécuter `ssh-keygen -R 10.7.236.184`.
+
+## 6. Problèmes rencontrés et solutions
 
 | # | Problème | Cause | Solution |
 |---|---|---|---|
-| 1 | `ssh` et `ping` vers le serveur expiraient | PC sur le Wi-Fi général (10.7.140.x), un autre réseau que les serveurs (10.7.236.0/23) | Connexion au Wi-Fi du laboratoire, puis `Test-NetConnection 10.7.236.199 -Port 22` pour vérifier |
-| 2 | Mot de passe root refusé deux fois | Mot de passe mal saisi | Retapé avec soin, connexion réussie à la troisième tentative |
-| 3 | La commande `qm` n'est pas reconnue | Elle existe seulement sur le serveur. Ma connexion SSH s'était coupée (`Connection reset`) et j'étais revenu sur mon PC | Reconnexion avec `ssh root@10.7.236.199`, puis commande sur le serveur |
-| 4 | Le terminal s'est figé pendant l'import du disque | Plusieurs commandes collées pendant que `qm importdisk` travaillait | Fermeture du terminal, reconnexion, puis vérification avec `qm list` et `qm config 9000` |
-| 5 | La VM 9000 existait sans disque attaché ni lecteur cloud-init | Les commandes suivant l'import n'avaient pas été exécutées | Attachement du disque existant (`vm-9000-disk-0`) avec `qm set` |
-| 6 | Un deuxième `qm importdisk` est resté bloqué (processus en veille) | Import lancé alors que le disque existait déjà | Arrêt avec `kill` et `pkill`, puis `qm unlock 9000` |
-| 7 | `pvesm free` est resté figé | Il attendait un verrou LVM (commande `vgs` en attente) | Ctrl+C, je n'ai pas insisté car ce disque en trop n'était pas nécessaire |
-| 8 | Les commandes collées dans le terminal web étaient refusées (`^[[200~` au début, `~` à la fin) | Mode de collage du terminal du navigateur (bracketed paste) | `bind 'set enable-bracketed-paste off'` |
-
-![Import bloqué](images/05-import-bloque.png)
-
-**Ce que j'ai fait pour éviter d'autres problèmes :**
-- Utiliser `qm list` avant de créer une VM, pour ne pas prendre l'identifiant d'un autre étudiant ni toucher à leurs VM.
-- Laisser les commandes longues finir avant d'en taper d'autres.
-- Choisir une méthode plus simple (VM créée à partir de l'ISO Ubuntu déjà présente sur le serveur) quand le template est devenu trop long à réparer.
-
-## 5. Création de la VM 184 (walid)
-
-**Configuration prévue :**
-
-| Élément | Valeur |
-|---|---|
-| Identifiant / nom | 184 / walid |
-| Processeur | 1 cœur, type kvm64 |
-| Mémoire | 2048 Mo |
-| Disque | 20 Go sur local-lvm |
-| ISO | ubuntu-24.04.3-live-server-amd64.iso |
-| Réseau | VirtIO, bridge vmbr0 |
-| Démarrage | CD-ROM puis disque |
-
-Commande : `qm create 184 --name walid --memory 2048 --cores 1 --cpu kvm64 --ostype l26 --scsihw virtio-scsi-pci --scsi0 local-lvm:20 --ide2 local:iso/ubuntu-24.04.3-live-server-amd64.iso,media=cdrom --net0 virtio,bridge=vmbr0 --boot 'order=ide2;scsi0'`
-
-À compléter : résultat de `qm config 184`, installation d'Ubuntu Server, adresse IP et connexion SSH.
+| 1 | `ssh` et `ping` vers le serveur expiraient | PC sur le Wi-Fi général (10.7.140.x) | Connexion au Wi-Fi du laboratoire |
+| 2 | Commandes collées refusées (`^[[200~`) | Mode de collage du terminal du navigateur | `bind 'set enable-bracketed-paste off'` |
+| 3 | `nmcli` répondait « argument not understood » | Nom de connexion en minuscule, `mmanual`, mot `modify` oublié | Commande corrigée : `Wired connection 1`, `manual`, `modify` |
+| 4 | `systemctl` et `grep` en erreur | Fautes de frappe (`systemcpl`, espace dans `grep : 22`) | Commandes retapées correctement |
+| 5 | Avertissement `REMOTE HOST IDENTIFICATION HAS CHANGED` | Nouvelle VM à la même adresse qu'une ancienne | `ssh-keygen -R 10.7.236.184` |
+| 6 | Le serveur refusait SSH (`Connection refused`) | Service SSH du serveur indisponible, puis rétabli | Interface web en attendant |
 
 ## Conclusion
 
-J'ai appris à joindre un serveur Proxmox depuis le bon réseau, à inspecter ses VM, ses stockages et ses ISO, et à diagnostiquer des blocages (collage dans le terminal, import de disque figé, verrou LVM). La méthode par template cloud-init m'a pris beaucoup de temps à cause des blocages, donc je suis passé à une création à partir d'une ISO.
-
-À compléter : résultat final de la VM 184 et ce que j'ai retenu.
+J'ai appris à joindre un serveur Proxmox depuis le bon réseau, à créer une VM dans l'interface web, à fixer une adresse IP avec NetworkManager (`nmcli`) et à configurer l'accès SSH par clé. Les erreurs de frappe et la clé d'hôte modifiée m'ont appris à vérifier chaque commande avant de la valider. La VM finale est un Kali Linux joignable en `10.7.236.184`.
