@@ -1,0 +1,7 @@
+[Unit]
+Description=Rapport de surveillance Vigie Linux
+
+[Service]
+Type=oneshot
+User=ubuntu
+ExecStart=/usr/bin/bash /home/ubuntu/vigie-linux/vigie-linux.sh
