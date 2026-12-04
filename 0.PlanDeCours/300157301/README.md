@@ -2,6 +2,7 @@
 MEHANI ABDENOUR
 
 Bienvenue sur ma page personnelle dans le cadre du cours **INF1085 – Administration Linux** au Collège Boréal.
+<img width="835" height="430" alt="image" src="https://github.com/user-attachments/assets/6cfb653e-fb1a-4eba-837e-e72949d61c9c" />
 
 ## À propos du cours
 
