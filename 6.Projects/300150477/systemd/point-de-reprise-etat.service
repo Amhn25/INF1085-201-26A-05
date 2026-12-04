@@ -1,0 +1,7 @@
+[Unit]
+Description=Point de reprise - Actualisation du tableau de bord
+
+[Service]
+Type=oneshot
+User=trafalgar
+ExecStart=/usr/bin/python3 /home/trafalgar/point-de-reprise/actualiser.py

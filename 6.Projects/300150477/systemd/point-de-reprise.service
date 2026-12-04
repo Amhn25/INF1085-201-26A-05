@@ -1,0 +1,7 @@
+[Unit]
+Description=Point de reprise - Sauvegarde des donnees
+
+[Service]
+Type=oneshot
+User=trafalgar
+ExecStart=/home/trafalgar/point-de-reprise/sauvegarder.sh

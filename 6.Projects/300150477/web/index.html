@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Point de reprise — Sauvegardes Linux</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #10243a;
+      --teal: #007f78;
+      --muted: #526478;
+      --line: #dce5ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f3f7fa;
+      color: var(--navy);
+      font: 16px/1.55 system-ui, sans-serif;
+    }
+    header { background: white; border-bottom: 1px solid var(--line); }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: auto; }
+    .brand {
+      min-height: 78px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+      padding: 14px 0;
+    }
+    .brand img { display: block; width: min(270px, 100%); height: auto; }
+    .meta { color: var(--muted); font-size: .9rem; }
+    main { padding: 44px 0 64px; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.12; }
+    h2 { margin: 0 0 10px; font-size: 1.2rem; }
+    p { margin: 0; }
+    .intro { margin: 10px 0 28px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card, .panel {
+      padding: 22px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .card { border-top: 4px solid var(--teal); }
+    .value { display: block; margin-top: 8px; font-size: 1.15rem; }
+    .panel { margin-top: 18px; }
+    @media (max-width: 700px) {
+      .cards { grid-template-columns: 1fr; }
+      main { padding-top: 30px; }
+    }
+  
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; }
+    th, td { padding: 12px; border-bottom: 1px solid var(--line); }
+    th { background: #f3f7fa; }
+    td:first-child { white-space: nowrap; }
+    td:last-child { overflow-wrap: anywhere; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: .8rem; background: #edf2f6; color: #405266; }
+    .badge-ok { background: #e4f5ed; color: #155d43; }
+    .badge-erreur { background: #fce9e7; color: #9b2931; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap brand">
+      <img src="logo.png" alt="Point de reprise" onerror="this.replaceWith(document.createTextNode(this.alt))">
+      <span class="meta">INF1085 · Collège Boréal · VM 111</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Sauvegardes Linux</h1>
+    <p class="intro meta">Tableau de bord de trafalgar-300150477</p>
+
+    <section class="cards" aria-label="État des sauvegardes">
+      <article class="card">
+        <span class="meta">Dernière sauvegarde</span>
+        <strong class="value" id="derniere">En attente de synchronisation</strong>
+      </article>
+      <article class="card">
+        <span class="meta">Prochaine exécution</span>
+        <strong class="value" id="prochaine">En attente de synchronisation</strong>
+      </article>
+      <article class="card">
+        <span class="meta">Test de restauration</span>
+        <strong class="value" id="restauration">En attente de synchronisation</strong>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Historique des opérations</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Date et heure</th><th scope="col">Archive</th></tr></thead>
+          <tbody id="historique"></tbody>
+        </table>
+      </div>
+      <p class="meta" id="actualisation" style="margin-top: 14px"></p>
+    </section>
+  </main>
+  <script src="etat.js?v=2"></script>
+</body>
+</html>

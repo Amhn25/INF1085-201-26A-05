@@ -1,0 +1,13 @@
+[Unit]
+Description=Point de reprise - Tableau de bord
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=trafalgar
+ExecStart=/usr/bin/python3 -m http.server 8080 --bind 10.7.236.164 --directory /home/trafalgar/point-de-reprise/web
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
