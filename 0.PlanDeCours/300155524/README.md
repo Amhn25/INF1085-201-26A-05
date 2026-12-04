@@ -1,3 +1,4 @@
                            bienvenus
                            
-![Photo de profil](./profil.png)
+![Photo de profil](./images/profil.png)
+
