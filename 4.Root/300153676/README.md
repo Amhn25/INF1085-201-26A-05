@@ -1,13 +1,57 @@
+
 # Compte personnel sur Proxmox
 
 Lyes Medjahed · 300153676 · Groupe 2
 
-Le labo demande un compte Linux personnel enregistré dans le domaine PAM de Proxmox, le rôle Administrator et une connexion SSH par clé. Le compte prévu par la convention du cours est `B300153676@pam`.
+## Objectif
 
-| Vérification sur l’hôte | Résultat à chercher |
-| --- | --- |
-| `id B300153676` | UID et groupes du compte Linux |
-| `pveum user list` | Entrée B300153676@pam |
-| `pveum acl list` | Rôle Administrator associé au compte sur / |
+Sécuriser l’accès à Proxmox en utilisant un compte administrateur personnel plutôt que le compte root.
 
-Le test de connexion se fait depuis le poste étudiant avec `ssh B300153676@10.7.236.198`. Le [contrôle du 3 décembre](../.scripts/Check.md) a trouvé mon compte Proxmox sur cet hôte. Le rôle Administrator et la connexion SSH par clé avec ce compte restent à vérifier.
+## Compte personnel
+
+- Serveur : server198
+- Adresse IP : 10.7.236.198
+- Compte Linux : B300153676
+- Compte Proxmox : B300153676@pam
+
+### Vérification des comptes
+
+```bash
+id B300153676
+pveum user list
+```
+
+![Vérification des comptes](images/compte-proxmox.png)
+
+## Droits administrateur
+
+Mon compte B300153676@pam possède le rôle Administrator sur la racine /.
+
+```bash
+pveum acl list
+```
+
+![Droits administrateur](images/role-administrator.png)
+
+## Connexion SSH par clé
+
+J’ai installé ma clé publique Ed25519 dans le fichier ~/.ssh/authorized_keys de mon compte personnel.
+
+La connexion SSH par clé fonctionne sans utiliser le mot de passe du compte. La clé privée est protégée par une passphrase.
+
+![Connexion SSH par clé](images/connexion-ssh-cle.png)
+
+## Connexion à l’interface Web
+
+Je me suis connecté à Proxmox avec mon compte personnel B300153676@pam dans le domaine Linux PAM.
+
+![Connexion à Proxmox](images/connexion-web-proxmox.png)
+
+## Résultat
+
+- [x] Compte Linux personnel fonctionnel
+- [x] Compte Proxmox personnel fonctionnel
+- [x] Rôle Administrator vérifié
+- [x] Connexion SSH par clé réussie
+- [x] Connexion à l’interface Web réussie
+- [x] Compte root conservé pour les urgences
