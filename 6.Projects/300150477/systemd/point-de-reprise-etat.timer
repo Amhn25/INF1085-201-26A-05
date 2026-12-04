@@ -1,0 +1,10 @@
+[Unit]
+Description=Point de reprise - Actualisation chaque minute
+
+[Timer]
+OnBootSec=15s
+OnUnitActiveSec=1min
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

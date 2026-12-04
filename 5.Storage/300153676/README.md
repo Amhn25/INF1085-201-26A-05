@@ -1,3 +1,4 @@
+
 # Stockage de la VM
 
 Lyes Medjahed · 300153676 · Groupe 2
@@ -12,14 +13,54 @@ Lyes Medjahed · 300153676 · Groupe 2
 6. `pvesm status` affiche les stockages configurés et leur occupation.
 7. La faible latence du NVMe réduit le temps d’attente quand plusieurs VM accèdent au disque.
 
-## Vérification du déplacement
+## Déplacement de la VM vers le stockage NVMe
 
-Le [contrôle du 3 décembre](../.scripts/Check.md) situe la VM 101 sur `nvme-storage` sur l’hôte `10.7.236.198`. Le [tableau du groupe 2](../.scripts/Participation-group2.md) signale que l’espace sur `local-lvm` reste à libérer.
+- Serveur Proxmox : `10.7.236.198`
+- VM ID : `104`
+- Nom : `ubuntu-300153676`
+- Adresse IP : `10.7.236.174`
 
-Pour identifier le volume encore présent, comparer les disques rattachés à la VM avec les volumes des deux stockages sur l’hôte Proxmox.
+### Déplacement du disque
+
+J’ai déplacé le disque de ma VM 104 de `local-lvm` vers `nvme-storage`.
+
+![Déplacement réussi](images/deplacement-nvme.png)
+
+### Configuration après le déplacement
+
+Le disque principal scsi0 se trouve sur `nvme-storage`.
+
+![Configuration après le déplacement](images/apres-deplacement.png)
+
+### Vérification finale
 
 ```bash
-qm config 101
-pvesm list nvme-storage --vmid 101
-pvesm list local-lvm --vmid 101
+qm config 104
+pvesm list nvme-storage --vmid 104
+pvesm list local-lvm --vmid 104
 ```
+
+![Vérification finale](images/verification-stockage-final.png)
+
+## Libération du stockage local-lvm
+
+J’ai également supprimé le disque inutilisé de mon ancienne VM 101 sur local-lvm.
+
+```bash
+pvesm list local-lvm --vmid 101
+pvesm list local-lvm --vmid 104
+pvesm list nvme-storage --vmid 101
+pvesm list nvme-storage --vmid 104
+```
+
+![Vérification du stockage des VM 101 et 104](images/verification-stockage-101-104.png)
+
+## Résultat
+
+- [x] VM 104 opérationnelle
+- [x] Disque de la VM 101 sur nvme-storage
+- [x] Disque de la VM 104 sur nvme-storage
+- [x] Aucun disque de la VM 101 sur local-lvm
+- [x] Aucun disque de la VM 104 sur local-lvm
+
+Le stockage local-lvm a été libéré pour mes deux VM.

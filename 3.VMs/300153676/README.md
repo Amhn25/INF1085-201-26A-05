@@ -1,34 +1,46 @@
+
 # Installation de ma VM Ubuntu Server
 
 Lyes Medjahed · 300153676 · Groupe 2
 
 ## Installation et première connexion
 
-J’ai terminé l’installation d’Ubuntu Server et ouvert une session avec le compte `lyes`. La console de la nouvelle VM affiche Ubuntu 24.04.3 LTS, le nom `ubuntu-300153676` et l’adresse `10.7.236.41` sur `ens18`.
+J’ai installé Ubuntu Server 24.04.3 LTS sur ma VM 104, nommée ubuntu-300153676.
 
-![Fin de l’installation Ubuntu](images/installation.png)
+![Installation Ubuntu](images/installation.png)
 
-![Première connexion sur la nouvelle VM](images/connexion.png)
+## Adresse IP statique
 
-## Adresse IP et passerelle
+J’ai configuré une adresse IP statique avec Netplan.
 
-J’ai testé `10.7.236.174` avec `arping` avant de l’utiliser. Un premier essai a reçu une réponse. Un [second essai](../../6.Projects/300153676/images/journal-http.png) en a reçu zéro. Pendant la démonstration, `hostname -I` affichait toujours `10.7.236.41`. La configuration Netplan visible ci-dessous utilise DHCP. La vérification suivante montre l’adresse utilisée par la VM et la route par défaut fournie par DHCP.
+- Adresse IP : 10.7.236.174/23
+- Passerelle : 10.7.237.1
+- Interface : ens18
 
-```text
-$ ip -4 -br addr show ens18
-ens18            UP             10.7.236.41/23 metric 100
-$ ip route show default
-default via 10.7.237.1 dev ens18 proto dhcp src 10.7.236.41 metric 100
-```
-
-L’adresse observée sur `ens18` est `10.7.236.41/23` et la passerelle est `10.7.237.1`. Le test `arping` sur `10.7.236.174` vérifie si un équipement répond à cette adresse sans modifier la configuration de la VM.
-
-![Premier essai de détection de doublon sur ens18](images/test-adresse.png)
+![Vérification de l'adresse statique](images/ssh-ip-statique.png)
 
 ## Accès SSH du professeur
 
-J’ai ajouté la clé publique du professeur dans `~lyes/.ssh/authorized_keys`. Après correction du fichier Netplan, `netplan generate` termine sans erreur et `systemctl is-active ssh` affiche `active`. L’empreinte affichée par `ssh-keygen` correspond à la clé publiée dans les [consignes du labo](../README.md).
+J’ai créé le compte ubuntuserver et installé la clé publique du professeur dans :
 
-![Service SSH actif et empreinte de la clé installée pour lyes](images/cle-prof.png)
+`/home/ubuntuserver/.ssh/authorized_keys`
 
-Le [contrôle du cours](../.scripts/Check.md) cible `ubuntuserver@10.7.236.174`. L’ancienne VM était documentée à `10.7.237.162`, adresse indiquée au laboratoire. Le compte et l’adresse à utiliser pour la correction de la nouvelle VM restent à confirmer.
+Les permissions du dossier .ssh sont 700 et celles du fichier authorized_keys sont 600.
+
+Le service SSH est actif et l’empreinte de la clé correspond à celle du professeur.
+
+![Clé SSH du professeur](images/cle-prof-ubuntuserver.png)
+
+## Vérification de la connexion SSH
+
+Depuis Windows PowerShell, je me suis connecté avec la commande :
+
+`ssh ubuntuserver@10.7.236.174`
+
+![Connexion SSH réussie](images/connexion-ubuntuserver.png)
+
+## Résultat
+
+La VM 104 est opérationnelle avec une adresse IP statique. Le compte ubuntuserver est accessible par SSH avec un mot de passe et la clé publique du professeur est installée.
+
+La validation de la connexion par clé privée du professeur reste à confirmer.
