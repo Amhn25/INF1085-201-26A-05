@@ -1,8 +1,19 @@
+
 # Installation de Proxmox VE sur le DL360 G6
 
 Lyes Medjahed · 300153676 · Groupe 2
 
-La fiche du cours prévoit un démarrage sur la clé USB Proxmox, puis une installation sur le volume RAID. L’interface du groupe est accessible depuis le réseau du labo à `https://10.7.236.198:8006`.
+## Installation de Proxmox
+
+La fiche du cours prévoit un démarrage sur la clé USB Proxmox, puis une installation sur le volume RAID.
+
+![Menu d'installation de Proxmox](images/installation-proxmox.jpeg)
+
+## Configuration de GRUB
+
+Configuration des paramètres de démarrage nomodeset et acpi=off pour la compatibilité avec le serveur HP ProLiant DL360 G6.
+
+![Configuration de GRUB](images/configuration-grub.jpeg)
 
 ## Questions de réflexion
 
@@ -14,4 +25,17 @@ La fiche du cours prévoit un démarrage sur la clé USB Proxmox, puis une insta
 
 ## Vérification sur le serveur
 
-`lscpu` indique les sockets et les cœurs détectés. `free -h` affiche la mémoire, `lsblk` les disques et `lspci` les périphériques PCI. Les sorties du serveur restent à relever.
+- `lscpu` : affiche les processeurs et les cœurs détectés.
+- `free -h` : affiche la mémoire.
+- `lsblk` : affiche les disques.
+- `lspci` : affiche les périphériques PCI.
+
+## Résultat
+
+L’interface Proxmox du groupe est accessible depuis le réseau du laboratoire.
+
+- Serveur : server198
+- Adresse IP : 10.7.236.198
+- Interface Web : https://10.7.236.198:8006
+
+Proxmox est opérationnel.
