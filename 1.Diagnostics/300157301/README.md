@@ -1,6 +1,6 @@
 # 🔌 Travail 1 – Diagnostics d'un serveur HP ProLiant DL360 G6
 
-**Étudiant :** 300157301  
+**Étudiant :** MEHANI ABDENOUR 300157301  
 **Cours :** INF1085 – Administration Linux  
 **Établissement :** Collège Boréal
 
@@ -29,9 +29,8 @@ Le HP ProLiant DL360 G6 est un serveur destiné aux environnements professionnel
 - Blocs d'alimentation.
 - Système de refroidissement et ventilateurs.
 
-**Image du serveur :**
 
-![Serveur HP ProLiant DL360 G6](images/serveur.jpg)
+
 
 ## 🔍 3. Identification des composants matériels
 
@@ -41,7 +40,6 @@ Le serveur utilise des processeurs Intel Xeon compatibles avec le socket LGA1366
 
 Le processeur est responsable de l'exécution des instructions et du traitement des données. Le serveur peut fonctionner avec un ou deux processeurs, selon sa configuration.
 
-![Processeur Intel Xeon](images/processeur.jpg)
 
 ### 3.2 Socket LGA1366
 
@@ -51,7 +49,6 @@ Contrairement à certains anciens sockets, les broches de connexion se trouvent 
 
 Un problème au niveau de ces broches peut empêcher le bon fonctionnement du processeur ou provoquer un échec du démarrage.
 
-![Socket LGA1366](images/socket.jpg)
 
 ### 3.3 Mémoire RAM
 
@@ -59,7 +56,7 @@ La mémoire vive (RAM) permet de stocker temporairement les données utilisées 
 
 Une mauvaise installation d'une barrette ou une incompatibilité peut provoquer des erreurs pendant le POST et empêcher le serveur de démarrer correctement.
 
-![Mémoire RAM](images/ram.jpg)
+
 
 ### 3.4 Disques et contrôleur RAID
 
@@ -67,7 +64,6 @@ Le serveur utilise des disques SAS pour le stockage des données.
 
 Le contrôleur RAID permet de regrouper plusieurs disques physiques afin de créer un volume logique. Il peut également fournir une tolérance aux pannes selon le niveau RAID choisi.
 
-![Disques et contrôleur RAID](images/disques.jpg)
 
 ### 3.5 Alimentation et refroidissement
 
@@ -75,7 +71,7 @@ Les blocs d'alimentation fournissent l'énergie électrique nécessaire au fonct
 
 Les ventilateurs assurent le refroidissement des composants. Une température trop élevée ou une défaillance du système de refroidissement peut provoquer l'arrêt du serveur.
 
-![Composants matériels](images/composants.jpg)
+
 
 ## 🧪 4. Diagnostic du problème de démarrage
 
@@ -99,7 +95,7 @@ Une inspection visuelle avec un bon éclairage et une loupe permet de repérer l
 
 Une réparation peut parfois être possible, mais elle doit être effectuée avec beaucoup de précision afin de ne pas casser les broches.
 
-![Inspection du socket](images/socket.jpg)
+
 
 ### Cas 2 : Socket fortement endommagé
 
@@ -125,9 +121,6 @@ Le BIOS permet ensuite de consulter les informations relatives au processeur, à
 
 Sur ce serveur HP, la touche F9 permet d'accéder au ROM-Based Setup Utility.
 
-![Écran POST](images/post.jpg)
-
-![Configuration BIOS](images/bios.jpg)
 
 **Informations à vérifier dans le BIOS :**
 
@@ -185,7 +178,7 @@ Les principales opérations sont :
 6. Enregistrer la configuration.
 7. Vérifier l'état du volume logique.
 
-![Configuration RAID](images/raid.jpg)
+
 
 ### 8.3 Formatage des disques
 
