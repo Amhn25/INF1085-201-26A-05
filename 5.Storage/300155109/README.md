@@ -69,14 +69,6 @@ Pour identifier les systèmes de fichiers :
 blkid
 ```
 
-**Capture 1 – Identification des disques avec `lsblk`**
-
-![Identification des disques](images/01-lsblk.png)
-
-**Capture 2 – Informations détaillées avec `fdisk -l`**
-
-![Informations des disques](images/02-fdisk.png)
-
 ## 6. Partitions et systèmes de fichiers
 
 Un disque physique peut être divisé en plusieurs partitions. Une partition permet d'organiser l'espace disponible sur le disque.
@@ -172,9 +164,6 @@ pvesm status
 
 Cette commande permet notamment de vérifier le type de stockage, sa capacité, l'espace utilisé et l'espace disponible.
 
-**Capture 3 – Vérification des stockages avec `pvesm status`**
-
-![Stockages Proxmox](images/03-pvesm-status.png)
 
 ## 10. Ajout du disque NVMe comme stockage Proxmox
 
@@ -205,9 +194,6 @@ Le stockage `nvme-storage` a été ajouté dans Proxmox avec le type `LVM-Thin`.
 
 Il est ensuite devenu disponible pour accueillir les disques des machines virtuelles.
 
-**Capture 4 – Stockage NVMe disponible dans Proxmox**
-
-![Stockage NVMe](images/04-nvme-storage.png)
 
 ## 11. Déplacement d'une machine virtuelle vers le stockage NVMe
 
@@ -242,7 +228,8 @@ scsi0: local-lvm:vm-105-disk-0,size=32G
 
 **Capture 5 – Configuration de la VM avant le déplacement**
 
-![Configuration avant déplacement](images/05-vm-avant.png)
+![Configuration avant déplacement](https://github.com/CollegeBoreal/INF1085-201-26A-05/blob/main/5.Storage/300155109/images/nvme2.jpeg?raw=true
+)
 
 ### 11.3 Déplacement du disque vers NVMe
 
@@ -260,7 +247,7 @@ Le transfert du disque de 32 Go s'est terminé avec succès.
 
 **Capture 6 – Déplacement du disque vers nvme-storage**
 
-![Déplacement du disque](images/06-deplacement-disque.png)
+![Déplacement du disque](https://github.com/CollegeBoreal/INF1085-201-26A-05/blob/main/5.Storage/300155109/images/nvme3%20.jpeg?raw=true)
 
 ### 11.4 Vérification après le déplacement
 
@@ -286,11 +273,8 @@ pvesm list nvme-storage
 
 **Capture 7 – Configuration de la VM après le déplacement**
 
-![Configuration après déplacement](images/07-vm-apres.png)
+![Configuration après déplacement](https://github.com/CollegeBoreal/INF1085-201-26A-05/blob/main/5.Storage/300155109/images/capture%201%20nvme.png?raw=true)
 
-**Capture 8 – Disque de la VM présent dans le stockage NVMe**
-
-![Disque dans le stockage NVMe](images/08-pvesm-list.png)
 
 ## 12. Vérification du fonctionnement de la machine virtuelle
 
@@ -298,9 +282,6 @@ Après le déplacement du disque, la machine virtuelle `ubuntu-Alexia` a été d
 
 La machine virtuelle a démarré avec succès après le transfert vers le stockage NVMe.
 
-**Capture 9 – Machine virtuelle Ubuntu démarrée après le déplacement**
-
-![VM Ubuntu démarrée](images/09-vm-demarree.png)
 
 ## 13. Résumé du déplacement
 
