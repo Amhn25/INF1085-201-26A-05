@@ -111,3 +111,35 @@ La validation pratique et les captures du serveur restent à compléter.
 ## 10. Conclusion
 
 Ce laboratoire permet de comprendre les différents types de stockage, le fonctionnement de LVM et la migration des disques des machines virtuelles vers un stockage NVMe.
+## 11. Captures du laboratoire
+
+### Identification des disques
+
+La commande lsblk permet de visualiser les disques,
+les partitions et les volumes LVM du serveur.
+
+![Identification des disques](images/01-lsblk.png)
+
+### Configuration du stockage NVMe
+
+Le stockage nvme-storage est configuré avec LVM-Thin
+et apparaît comme actif dans Proxmox.
+
+![Stockage NVMe](images/02-storage.png)
+
+### Migration de la machine virtuelle
+
+La migration du disque de la VM 103 vers le stockage
+NVMe est terminée. La VM reste en fonctionnement.
+
+![Migration](images/03-migration.png)
+
+Les captures proviennent du laboratoire réalisé
+en groupe sur server46.
+
+## Conclusion
+
+Ce laboratoire m'a permis de comprendre la gestion
+du stockage sous Linux, les volumes LVM et le
+déplacement des disques des machines virtuelles
+vers un stockage NVMe.
