@@ -30,3 +30,7 @@ administrer et sécuriser un système Linux.
 Dans cette activité, je crée mon répertoire étudiant
 avec un fichier README.md et un dossier images
 pour documenter mes travaux.
+## Mon image
+
+![Hello Kitty](images/hello-kitty.png)
+
