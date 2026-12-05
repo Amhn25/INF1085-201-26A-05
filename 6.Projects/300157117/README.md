@@ -1,7 +1,12 @@
 # 🍁 6.Projects — TorontoGo hébergé sur ma VM Linux
 
-**Étudiant :** Rayan Lounis — **300157117**
-**Cours :** INF1085 — Administration Linux
+**Étudiant :** Rayan Lounis  
+**Matricule :** 300157117  
+**GitHub :** [lounisrayan](https://github.com/lounisrayan)  
+**Groupe :** 4  
+**Cours :** INF1085 — Administration Linux  
+
+---
 
 ## 🎯 Objectif
 
@@ -123,6 +128,7 @@ Avec le filtre **Culture**, il reste 4 lieux (ROM, AGO, Casa Loma, Distillery Di
 | Permissions | `ls -lR /var/www/html` | `drwxr-xr-x` / `-rw-r--r--` ✅ |
 | API JSON | `curl http://localhost/api/lieux.json` | liste des lieux ✅ |
 | Site web | http://10.7.236.186 | 12 lieux, filtres et météo ✅ |
+| Redémarrage automatique | `qm set 103 --onboot 1` et `systemctl enable nginx` | `onboot: 1` / `enabled` ✅ |
 
 ## 📚 Ce que j'ai appris
 
