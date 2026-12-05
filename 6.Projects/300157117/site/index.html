@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TorontoGo — servi par ma VM Ubuntu</title>
+<style>
+  :root { --rouge:#C8102E; --bleu:#0B3C5D; --fond:#F5F6F8; --gris:#667085; --ligne:#EAECF0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Roboto,Arial,sans-serif; background:var(--fond); color:#101828; }
+  header { background:var(--rouge); color:#fff; padding:18px 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+  header h1 { margin:0; font-size:1.6rem; }
+  header small { opacity:.9; }
+  .badge-vm { background:rgba(255,255,255,.18); padding:6px 12px; border-radius:999px; font-size:.9rem; font-family:Consolas,monospace; }
+  main { max-width:1100px; margin:0 auto; padding:22px 18px 40px; display:grid; grid-template-columns:1fr 320px; gap:20px; }
+  @media (max-width:860px){ main { grid-template-columns:1fr; } }
+  .outils { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  input { flex:1; min-width:200px; padding:10px 14px; border:1px solid #D0D5DD; border-radius:10px; font-size:1rem; }
+  .filtre { border:1px solid #D0D5DD; background:#fff; color:var(--bleu); border-radius:999px; padding:8px 14px; cursor:pointer; font-size:.95rem; }
+  .filtre.actif { background:var(--rouge); border-color:var(--rouge); color:#fff; }
+  .compte { color:var(--gris); font-size:.9rem; margin:4px 2px 10px; }
+  .grille { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; }
+  .carte { background:#fff; border:1px solid var(--ligne); border-radius:14px; padding:14px 16px; }
+  .carte .emoji { font-size:2rem; }
+  .carte h3 { margin:6px 0 2px; font-size:1.05rem; }
+  .carte .cat { display:inline-block; background:#FDE7EA; color:var(--rouge); border-radius:10px; padding:2px 10px; font-size:.8rem; margin:4px 0 8px; }
+  .carte p { margin:4px 0; color:#344054; font-size:.92rem; }
+  .carte .adr { color:var(--gris); font-size:.85rem; }
+  aside .meteo { background:linear-gradient(#0B3C5D,#1D6FA3); color:#fff; border-radius:18px; padding:20px; text-align:center; }
+  .meteo .temp { font-size:3rem; font-weight:700; }
+  .meteo .emoji { font-size:3rem; }
+  .jours { margin-top:10px; }
+  .jour { background:#fff; border:1px solid var(--ligne); border-radius:12px; padding:8px 12px; margin-bottom:6px; display:flex; justify-content:space-between; }
+  .info { background:#fff; border:1px solid var(--ligne); border-radius:14px; padding:14px; margin-top:14px; font-size:.88rem; color:#344054; }
+  .info code { background:#F2F4F7; padding:1px 6px; border-radius:6px; }
+  footer { text-align:center; color:var(--gris); font-size:.85rem; padding:10px 0 24px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>🍁 TorontoGo</h1>
+    <small>Les incontournables de Toronto + la météo en direct</small>
+  </div>
+  <span class="badge-vm">🐧 Ubuntu 24.04 · Nginx · 10.7.236.186</span>
+</header>
+
+<main>
+  <section>
+    <div class="outils">
+      <input id="recherche" type="search" placeholder="Rechercher un lieu…">
+    </div>
+    <div class="outils" id="filtres"></div>
+    <div class="compte" id="compte">Chargement des lieux depuis /api/lieux.json…</div>
+    <div class="grille" id="liste"></div>
+  </section>
+
+  <aside>
+    <div class="meteo" id="meteo">
+      <div>Toronto, Ontario</div>
+      <div class="emoji">⏳</div>
+      <div>Chargement de la météo…</div>
+    </div>
+    <div class="jours" id="jours"></div>
+    <div class="info">
+      <strong>🖥️ Hébergement</strong><br>
+      VM <code>103</code> sur Proxmox <code>server56</code><br>
+      Serveur web : <code>nginx</code><br>
+      API : <a href="api/lieux.json"><code>/api/lieux.json</code></a><br>
+      Météo : <code>api.open-meteo.com</code>
+    </div>
+  </aside>
+</main>
+
+<footer>Projet INF1085 — Rayan Lounis (300157117) · Application issue de mon projet INF1083</footer>
+
+<script>
+  const categories = ["Tous", "Attractions", "Culture", "Nature", "Bouffe"];
+  let lieux = [], categorie = "Tous", recherche = "";
+
+  function afficher() {
+    const liste = lieux
+      .filter(l => categorie === "Tous" || l.categorie === categorie)
+      .filter(l => l.nom.toLowerCase().includes(recherche.toLowerCase()));
+    document.getElementById("compte").textContent = liste.length + " lieu(x) à découvrir";
+    document.getElementById("liste").innerHTML = liste.map(l => `
+      <div class="carte">
+        <div class="emoji">${l.emoji}</div>
+        <h3>${l.nom}</h3>
+        <span class="cat">${l.categorie} · ${l.quartier}</span>
+        <p>${l.description}</p>
+        <p class="adr">📍 ${l.adresse}</p>
+        <p class="adr">💡 ${l.conseil}</p>
+      </div>`).join("");
+  }
+
+  function afficherFiltres() {
+    document.getElementById("filtres").innerHTML = categories.map(c =>
+      `<button class="filtre ${c === categorie ? "actif" : ""}" data-c="${c}">${c}</button>`).join("");
+    document.querySelectorAll(".filtre").forEach(b => b.onclick = () => {
+      categorie = b.dataset.c; afficherFiltres(); afficher();
+    });
+  }
+
+  document.getElementById("recherche").oninput = e => { recherche = e.target.value; afficher(); };
+
+  // 1. Les lieux viennent de l'API JSON servie par Nginx sur la VM
+  fetch("api/lieux.json")
+    .then(r => r.json())
+    .then(data => { lieux = data; afficherFiltres(); afficher(); })
+    .catch(() => { document.getElementById("compte").textContent = "Erreur : impossible de lire /api/lieux.json"; });
+
+  // 2. La météo vient de l'API publique Open-Meteo
+  function decrire(code) {
+    if (code === 0) return ["☀️", "Ensoleillé"];
+    if (code <= 2) return ["🌤️", "Partiellement nuageux"];
+    if (code === 3) return ["☁️", "Nuageux"];
+    if (code <= 48) return ["🌫️", "Brouillard"];
+    if (code <= 57) return ["🌦️", "Bruine"];
+    if (code <= 67) return ["🌧️", "Pluie"];
+    if (code <= 77) return ["❄️", "Neige"];
+    if (code <= 82) return ["🌧️", "Averses"];
+    if (code <= 86) return ["🌨️", "Averses de neige"];
+    return ["⛈️", "Orage"];
+  }
+  const nomsJours = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=43.6532&longitude=-79.3832&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=America%2FToronto&forecast_days=5")
+    .then(r => r.json())
+    .then(d => {
+      const [e, t] = decrire(d.current.weather_code);
+      document.getElementById("meteo").innerHTML = `
+        <div>Toronto, Ontario</div>
+        <div class="emoji">${e}</div>
+        <div class="temp">${Math.round(d.current.temperature_2m)}°C</div>
+        <div>${t}</div>
+        <div style="opacity:.85;font-size:.9rem;margin-top:6px">Ressentie ${Math.round(d.current.apparent_temperature)}°C · 💧 ${d.current.relative_humidity_2m}% · 💨 ${Math.round(d.current.wind_speed_10m)} km/h</div>`;
+      document.getElementById("jours").innerHTML = d.daily.time.map((date, i) => {
+        const [a, m, j] = date.split("-").map(Number);
+        const nom = i === 0 ? "Aujourd'hui" : nomsJours[new Date(a, m - 1, j).getDay()];
+        return `<div class="jour"><span>${nom} ${decrire(d.daily.weather_code[i])[0]}</span>
+                <span>${Math.round(d.daily.temperature_2m_min[i])}° / ${Math.round(d.daily.temperature_2m_max[i])}°</span></div>`;
+      }).join("");
+    })
+    .catch(() => { document.getElementById("meteo").innerHTML = "<div>Météo indisponible</div>"; });
+</script>
+</body>
+</html>
