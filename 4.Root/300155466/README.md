@@ -50,7 +50,7 @@ pveum acl list
 pveum role list
 ```
 
-![Liste des rôles](images/root4.png)
+![Liste des rôles](images/root4.png.jpeg)
 
 ## 6. Vérification finale
 
@@ -58,8 +58,8 @@ pveum role list
 pveum user list
 pveum acl list
 ```
+![Vérification finale](images/root5.png.jpeg)
 
-![Vérification finale](images/root5.png)
 
 ## 7. Connexion SSH par clé
 
@@ -75,7 +75,7 @@ Test de connexion après installation de la clé publique :
 ssh B300155466@IP_DU_SERVEUR
 ```
 
-![Connexion SSH](images/root6.png)
+![Connexion SSH](images/root6.png.jpeg)
 
 ## 8. Résultats attendus
 
