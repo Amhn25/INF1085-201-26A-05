@@ -1,41 +1,41 @@
 # Malika Haddadi — 300156967
 
-# 🖥️ Configuration Serveur — HP ProLiant DL360 G6
+# 🖥️ Montage et configuration RAID — HP ProLiant DL360 G6
 
 ![Statut](https://img.shields.io/badge/statut-op%C3%A9rationnel-brightgreen)
 ![RAID](https://img.shields.io/badge/RAID-5-blue)
 ![RAM](https://img.shields.io/badge/RAM-64%20Go-lightgrey)
 
-Documentation de l'assemblage matériel et de la configuration RAID d'un serveur **HP ProLiant DL360 G6** réalisée par **Malika Haddadi**.
+Compte rendu technique de l'assemblage matériel et de la configuration du stockage RAID sur un serveur rack **HP ProLiant DL360 G6**, préparé par **Malika Haddadi**.
 
-## 📑 Table des matières
+## 📑 Sommaire
 
-- [Informations système](#ℹ️-informations-système)
-- [1. Aperçu de l'assemblage](#1-aperçu-de-lassemblage)
-- [2. Installation de la RAM](#2-installation-de-la-ram)
-- [3. Installation du processeur (CPU)](#3-installation-du-processeur-cpu)
-- [4. Installation des disques durs](#4-installation-des-disques-durs)
-- [5. Séquence de démarrage (POST)](#5-séquence-de-démarrage-post)
-- [6. Configuration RAID](#6-configuration-raid-utilitaire-hp-smart-array)
-- [Résumé de la configuration finale](#-résumé-de-la-configuration-finale)
-- [Notes](#️-notes)
+- [Fiche système](#️-fiche-système)
+- [1. Mise en place sur l'établi](#1-mise-en-place-sur-létabli)
+- [2. Mémoire vive (RAM)](#2-mémoire-vive-ram)
+- [3. Processeurs (CPU)](#3-processeurs-cpu)
+- [4. Stockage physique (SAS)](#4-stockage-physique-sas)
+- [5. Démarrage et autotest (POST)](#5-démarrage-et-autotest-post)
+- [6. Paramétrage RAID (HP Smart Array)](#6-paramétrage-raid-hp-smart-array)
+- [Bilan matériel](#-bilan-matériel)
+- [Points d'attention](#️-points-dattention)
 
-## ℹ️ Informations système
+## ℹ️ Fiche système
 
-| Champ | Valeur |
+| Paramètre | Détail |
 |---|---|
-| Technicienne / Étudiante | Malika Haddadi |
-| Modèle | HP ProLiant DL360 G6 |
+| Réalisé par | Malika Haddadi |
+| Châssis | HP ProLiant DL360 G6 |
 | Numéro de série (S/N) | `MXQ01105H4` |
-| ID produit | `470065-152` |
-| Version du BIOS | P64, 03/01/2010 |
-| Contrôleur RAID | HP Smart Array P410i, slot 0 |
+| Identifiant produit | `470065-152` |
+| BIOS | P64 (03/01/2010) |
+| Contrôleur de stockage | HP Smart Array P410i (emplacement 0) |
 
 ---
 
-## 1. Aperçu de l'assemblage
+## 1. Mise en place sur l'établi
 
-Le serveur a été ouvert sur l'établi afin d'installer et de vérifier les composants internes (RAM, processeur, disques) avant sa remise en baie.
+Avant l'intégration en baie, le serveur a été installé sur l'établi et ouvert afin d'équiper les composants internes et brancher directement l'affichage, le clavier et la souris pour les tests.
 
 <p align="center">
   <img src="images/A.png" width="300" alt="Serveur ouvert sur l'établi">
@@ -45,9 +45,9 @@ Le serveur a été ouvert sur l'établi afin d'installer et de vérifier les com
 
 <br>
 
-## 2. Installation de la RAM
+## 2. Mémoire vive (RAM)
 
-La mémoire installée comprend **4 barrettes de 16 Go**, pour un total de **64 Go de RAM**, insérées dans les emplacements DIMM de la carte mère.
+Quatre barrettes de **16 Go** ont été posées sur les connecteurs DIMM de la carte mère, portant la mémoire totale du serveur à **64 Go**.
 
 <p align="center">
   <img src="images/B.png" width="300" alt="Installation des barrettes de RAM">
@@ -57,12 +57,12 @@ La mémoire installée comprend **4 barrettes de 16 Go**, pour un total de **64 
 
 <br>
 
-## 3. Installation du processeur (CPU)
+## 3. Processeurs (CPU)
 
-Le serveur dispose de deux sockets processeur (Proc 1 et Proc 2). Un seul processeur a pu être installé et configuré avec succès.
+Bien que la carte mère comporte deux emplacements processeur (`Proc 1` et `Proc 2`), un seul processeur a été retenu pour le fonctionnement final :
 
-- ✅ **Proc 1** : installé et fonctionnel (Intel, 2,40 GHz, 12 Mo de cache L3)
-- ❌ **Proc 2** : une tentative d'installation a été effectuée, mais le processeur n'a pas été reconnu par le système (`Not Installed`) — non conservé dans la configuration finale
+- ✅ **Proc 1** : opérationnel (Intel, 2,40 GHz, 12 Mo de cache L3)
+- ❌ **Proc 2** : testé mais non détecté par le système (`Not Installed`) — laissé hors service dans la configuration finale
 
 <p align="center">
   <img src="images/C.png" width="300" alt="Tentative d'installation du deuxième processeur">
@@ -80,9 +80,9 @@ Le serveur dispose de deux sockets processeur (Proc 1 et Proc 2). Un seul proces
 
 <br>
 
-## 4. Installation des disques durs
+## 4. Stockage physique (SAS)
 
-Trois disques durs SAS de **146,8 Go** chacun ont été installés dans les baies du serveur (Baie 1, Baie 2 et Baie 3, Port 1I, Box 1).
+Trois disques durs SAS d'une capacité unitaire de **146,8 Go** ont été insérés dans les baies avant (`Bay 1`, `Bay 2` et `Bay 3`, raccordés sur `Port 1I`, `Box 1`).
 
 <p align="center">
   <img src="images/E.png" width="300" alt="Châssis ouvert avec les baies de disques">
@@ -92,9 +92,9 @@ Trois disques durs SAS de **146,8 Go** chacun ont été installés dans les baie
 
 <br>
 
-## 5. Séquence de démarrage (POST)
+## 5. Démarrage et autotest (POST)
 
-Au démarrage, le serveur exécute sa séquence POST (*Power-On Self-Test*) : initialisation du contrôleur SATA, de la carte réseau Broadcom NetXtreme II, du module iLO 2 (*Integrated Lights-Out*), puis du contrôleur **Smart Array P410i**.
+À la mise sous tension, le serveur effectue son autotest POST (*Power-On Self-Test*) : initialisation du contrôleur SATA, de l'interface réseau Broadcom NetXtreme II et du contrôleur de gestion à distance **iLO 2**, suivie de l'initialisation du contrôleur **Smart Array P410i**.
 
 <p align="center">
   <img src="images/F.png" width="300" alt="Séquence de démarrage POST">
@@ -104,17 +104,17 @@ Au démarrage, le serveur exécute sa séquence POST (*Power-On Self-Test*) : in
 
 <br>
 
-C'est à cette étape qu'il faut appuyer sur `F8` pour ouvrir l'utilitaire de configuration RAID (voir la section suivante).
+Il faut presser la touche `F8` à ce moment précis pour ouvrir l'outil de gestion des matrices RAID.
 
-## 6. Configuration RAID (utilitaire HP Smart Array)
+## 6. Paramétrage RAID (HP Smart Array)
 
-La configuration RAID a été effectuée au démarrage du serveur à l'aide de la touche suivante :
+La création de la grappe de disques s'effectue directement au démarrage via le raccourci suivant :
 
-> 🔑 **Touche utilisée : `F8`** — ouvre l'utilitaire de configuration du contrôleur (*Option ROM Configuration for Arrays*) afin de formater et configurer les disques.
+> 🔑 **Raccourci : `F8`** — lance l'utilitaire *Option ROM Configuration for Arrays* pour préparer et configurer les disques.
 
-### 6.1 Sélection des disques et du niveau RAID
+### 6.1 Choix des disques et du niveau RAID
 
-Les trois disques physiques disponibles (SAS 146,8 Go chacun) sont détectés par le contrôleur HP Smart Array P410i. Le niveau **RAID 5** a été sélectionné, offrant une tolérance aux pannes avec parité répartie sur les disques.
+Les trois disques SAS de 146,8 Go étant reconnus par le contrôleur HP Smart Array P410i, le mode **RAID 5** a été retenu afin d'assurer la redondance des données grâce à la parité répartie.
 
 <p align="center">
   <img src="images/G.png" width="300" alt="Sélection des disques et RAID 5">
@@ -124,9 +124,9 @@ Les trois disques physiques disponibles (SAS 146,8 Go chacun) sont détectés pa
 
 <br>
 
-### 6.2 ⚠️ Problème rencontré : déplacement de disque invalide
+### 6.2 ⚠️ Incident : déplacement de disque invalide
 
-Lors d'une reconfiguration, l'utilitaire a affiché l'erreur suivante :
+Lors d'une opération de reconfiguration, le contrôleur a signalé l'alerte suivante :
 
 > **An invalid drive movement was reported during POST.**
 > Modifications to the array configuration following an invalid drive movement will result in loss of old configuration information and contents of the original logical drives.
@@ -140,13 +140,13 @@ Lors d'une reconfiguration, l'utilitaire a affiché l'erreur suivante :
 
 <br>
 
-**Cause probable :** un disque a été débranché puis réinséré dans une autre baie, ou l'ordre des disques a changé entre deux démarrages, empêchant le contrôleur de reconnaître la configuration RAID d'origine.
+**Origine probable :** l'un des disques a été retiré puis replacé dans un autre tiroir, ou l'ordre des baies a été modifié entre deux démarrages, empêchant le contrôleur de retrouver la topologie d'origine.
 
-**Résolution :** appuyer sur `ESC` pour revenir au menu principal, vérifier que chaque disque est remis dans sa baie d'origine (Baies 1, 2 et 3), puis recréer ou valider la configuration RAID 5 selon le besoin.
+**Marche à suivre :** revenir au menu principal avec `ESC`, s'assurer que chaque disque occupe bien sa baie initiale (`Bay 1`, `Bay 2`, `Bay 3`), puis valider ou recréer le volume RAID 5.
 
-### 6.3 Enregistrement de la configuration
+### 6.3 Validation de la grappe logique
 
-Une fois le RAID 5 sélectionné (et validé sans erreur), le système affiche un résumé du lecteur logique créé — taille totale de **273,4 Go** avec tolérance de panne RAID 5 — avant de demander confirmation.
+Une fois le RAID 5 défini sans anomalie, l'utilitaire présente le volume logique obtenu — offrant **273,4 Go** utiles avec tolérance de panne — et demande confirmation avant écriture.
 
 <p align="center">
   <img src="images/I.png" width="300" alt="Confirmation de la configuration du lecteur logique">
@@ -156,23 +156,23 @@ Une fois le RAID 5 sélectionné (et validé sans erreur), le système affiche u
 
 <br>
 
-- `Entrée` (RETURN) → enregistrer la configuration
-- `Échap` (ESC) → annuler
+- `Entrée` (RETURN) → valider et enregistrer la configuration
+- `Échap` (ESC) → abandonner la modification
 
 ---
 
-## 📋 Résumé de la configuration finale
+## 📋 Bilan matériel
 
-| Composant | Détail |
+| Élément | Spécification |
 |---|---|
-| RAM | 64 Go (4 x 16 Go) |
-| Processeur(s) | 1 x Intel (2,40 GHz, 12 Mo L3) — Proc 2 non fonctionnel |
-| Disques durs | 3 x 146,8 Go SAS HDD |
-| Configuration RAID | RAID 5 — lecteur logique de 273,4 Go |
-| Méthode de configuration RAID | Touche `F8` au démarrage → HP Array Configuration Utility |
+| Mémoire vive | 64 Go (4 x 16 Go) |
+| Processeurs | 1 x Intel (2,40 GHz, 12 Mo L3) — Proc 2 non détecté |
+| Disques physiques | 3 x 146,8 Go SAS |
+| Volume RAID | RAID 5 — 273,4 Go |
+| Accès configuration RAID | Touche `F8` au POST → HP Array Configuration Utility |
 
-## ⚠️ Notes
+## ⚠️ Points d'attention
 
-- Le second processeur (Proc 2) a été testé mais n'a pas été reconnu par le système ; un seul processeur reste installé dans la configuration actuelle.
-- Le formatage et la configuration des disques s'effectuent exclusivement via l'utilitaire accessible par `F8` au démarrage du serveur, avant le chargement du système d'exploitation.
-- Le déplacement d'un disque entre deux démarrages a provoqué une erreur de déplacement invalide ; replacez toujours chaque disque dans sa baie d'origine pour éviter de perdre la configuration RAID existante.
+- Le second processeur (`Proc 2`) n'a pas été pris en charge lors des tests ; le serveur tourne avec un seul processeur installé.
+- La gestion du RAID se fait avant le démarrage de l'OS via la touche `F8` pendant l'initialisation du contrôleur.
+- Évitez d'intervertir les disques entre les baies d'un démarrage à l'autre afin de ne pas déclencher l'erreur de déplacement invalide ni compromettre la grappe.
