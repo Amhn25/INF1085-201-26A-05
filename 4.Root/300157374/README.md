@@ -31,3 +31,9 @@ pveum aclmod / -user B300157374@pam -role Administrator
 La capture recadrée montre le compte individuel dans l’en-tête de la session Proxmox.
 
 ![Compte B300157374@pam connecté à Proxmox](connexion-proxmox.png)
+
+## Preuve du rôle Administrator
+
+La sortie de `pveum acl list` confirme le rôle `Administrator` sur `/` pour `B300157374@pam`.
+
+![Rôle Administrator attribué à B300157374@pam](role-administrateur.png)
