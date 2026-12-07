@@ -1,6 +1,6 @@
 # Mise en place d’une machine virtuelle Ubuntu sur Proxmox VE
 
-**Étudiant :** Yanis Nai Idir
+**Étudiant :** Yanis Nait Idir
 **Matricule :** 300157374
 
 ## Présentation du laboratoire
@@ -86,3 +86,10 @@ TASK ERROR: start failed: QEMU exited with code 1
 ```
 
 La mention `CPUID[...].AES` indique que la configuration du processeur virtuel demande la fonctionnalité AES, qui est indisponible dans l’environnement hôte. L’échec survient avant le lancement de l’installateur d’Ubuntu. Le modèle de processeur sélectionné dans les paramètres de la VM est le premier élément à vérifier pour poursuivre le diagnostic.
+
+
+## Reprise du laboratoire — VM 104
+
+Le 7 décembre 2026, la VM `104` (`VM-300157374`) a été créée sur `server56` avec 1 vCPU (`x86-64-v2`), 2 Gio de RAM et un disque de 20 Gio. Ubuntu Server 24.04.5 LTS a été installé. Après éjection de l’ISO, la VM a démarré depuis son disque NVMe et affiché l’invite de connexion `vm-300157374 login:`.
+
+[Rapport et captures de la migration NVMe](../../5.Storage/300157374/README.md)
