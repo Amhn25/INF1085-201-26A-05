@@ -25,3 +25,9 @@ pveum aclmod / -user B300157374@pam -role Administrator
 | Connexion Web | Authentification Linux PAM réussie. Le compte apparaît dans l’en-tête de Proxmox. |
 | Shell Web | L’ouverture apparaît dans le journal sous le compte individuel. L’invite du Shell a expiré. |
 | SSH | Connexion et authentification Ed25519 à valider. |
+
+## Preuve de connexion Web
+
+La capture recadrée montre le compte individuel dans l’en-tête de la session Proxmox.
+
+![Compte B300157374@pam connecté à Proxmox](connexion-proxmox.png)
