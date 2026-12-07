@@ -2,7 +2,7 @@
 
 Yanis Nait Idir · 300157374 · INF1085
 
-**État du projet** — Code préparé pour Ubuntu Server sur la VM 104. Le déploiement et les captures des tests restent à faire.
+**État du projet** — Script installé et testé sur Ubuntu Server 24.04.5 LTS dans la VM 104 (`vm-300157374`).
 
 ## Objectif
 
@@ -40,11 +40,14 @@ fi
 printf 'OK | %s | %s%% utilisé | seuil %s%%\n' "$mount_point" "$usage" "$threshold"
 ```
 
-## Vérification prévue sur la VM
+## Vérification sur la VM
 
-- `bash -n disk-monitor.sh` vérifie la syntaxe.
-- `bash disk-monitor.sh 80 /` relève l’occupation de la racine.
-- `bash disk-monitor.sh 1 /` permet de vérifier l’alerte si l’occupation est d’au moins 1 %.
-- `bash disk-monitor.sh 0 /` permet de vérifier le rejet d’un seuil invalide.
+Le script est installé dans `/home/ubuntu/inf1085`. La syntaxe a été vérifiée avec `bash -n`. Les commandes de test ont été exécutées sous le compte `ubuntu` depuis le terminal de maintenance.
 
-Les codes de sortie sont `0` sous le seuil, `1` à partir du seuil et `2` en cas d’erreur. La capture de validation doit montrer le nom de la VM, la commande et son résultat réel.
+| Seuil | Résultat observé | Code de sortie |
+|---|---|---|
+| 80 % | `OK`, 49 % utilisé sur `/` | `0` |
+| 1 % | `ALERTE`, 49 % utilisé sur `/` | `1` |
+| 0 % | Seuil refusé et aide affichée | `2` |
+
+![Résultats du script sur la VM 104](./images/VM104-tests-surveillance.jpg)
