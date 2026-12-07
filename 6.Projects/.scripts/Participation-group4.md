@@ -33,7 +33,7 @@
 
 |:hash:| Boréal :id: | 📑 | 🖼️ | 💯 | 💬 | :link: IP |
 |------|-------------|----|---|----|----|-----------|
-| 1 | [300156967](../300156967/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231502729?s=460&v=4' width=20 height=20></image>](https://github.com/malika2714) | :x: | :x: | :x: | :x: à corriger | 🏙️  ubuntu@10.7.236.185  |
+| 1 | [300156967](../300156967/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231502729?s=460&v=4' width=20 height=20></image>](https://github.com/malika2714) | :2nd_place_medal: | :x: | :x: | :x: à corriger | 🏙️  ubuntu@10.7.236.185  |
 | 2 | [300157117](../300157117/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266407954?s=460&v=4' width=20 height=20></image>](https://github.com/lounisrayan) | :1st_place_medal: | :heavy_check_mark: | :x: | :x: à corriger | 🏙️  ubuntu@10.7.236.186  |
 | 3 | [300157184](../300157184/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/275812708?s=460&v=4' width=20 height=20></image>](https://github.com/topanta) | :1st_place_medal: | :heavy_check_mark: | 🏆 | 1️⃣ Très bon travail | 🏙️  anta@10.7.236.206  |
 | 4 | [300157275](../300157275/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/307787126?s=460&v=4' width=20 height=20></image>](https://github.com/benkarayahia01-hue) | :1st_place_medal: | :heavy_check_mark: | :x: | :x: à corriger | 🏙️  ubuntu@10.7.236.188  |
