@@ -1,21 +1,23 @@
-# Page Web du laboratoire Linux
+# RestoManager sur Ubuntu Server
 
 Lyes Medjahed · 300153676 · Groupe 2
 
-J’ai publié la page [index.html](index.html) depuis ma VM Ubuntu. Elle affiche le titre du cours, mon nom, mon numéro étudiant et mon groupe.
+## Tableau de bord
 
-## Démarrage et essai
+J’ai lancé RestoManager sur ma VM Ubuntu. Depuis le réseau du laboratoire, l’application est accessible à l’adresse `http://10.7.236.174:8080`.
 
-Depuis le dossier `6.Projects/300153676` sur la VM, j’ai lancé le serveur avec la commande suivante.
+Le tableau de bord affiche les commandes, le chiffre d’affaires, les tables disponibles et les plats au menu.
 
-```bash
-python3 -m http.server 8080 --bind 0.0.0.0
+![Tableau de bord de RestoManager](images/page-web.png)
+
+## Vérification de l’adresse de ma VM
+
+Depuis Windows PowerShell, j’ai vérifié le nom de la VM et son adresse avec cette commande.
+
+```powershell
+ssh lyes@10.7.236.174 "hostname; ip -4 -br addr show ens18"
 ```
 
-Depuis le navigateur du poste client, j’ai ouvert `http://10.7.236.41:8080/index.html`.
+La VM se nomme `ubuntu-300153676`. Son interface `ens18` est active avec l’adresse `10.7.236.174/23`.
 
-![Page du projet affichée dans le navigateur](images/page-web.png)
-
-Le journal montre que la requête `GET /index.html` a reçu le code HTTP `200`. J’ai ensuite arrêté le serveur avec Ctrl+C. La commande `hostname -I` confirme l’adresse de la VM au moment du test.
-
-![Réponse HTTP 200 et vérification de l’adresse sur la VM](images/journal-http.png)
+![Nom de la VM et adresse IPv4 affichés dans PowerShell](images/journal-http.png)
