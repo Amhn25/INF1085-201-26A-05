@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facture - RestoManager</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f3f5f4;
+    color: #20382f;
+    padding: 30px;
+}
+
+.facture {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 45px;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px #00000012;
+}
+
+.entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #c7a465;
+    padding-bottom: 25px;
+}
+
+h1 {
+    color: #184d38;
+    margin: 0;
+}
+
+.numero {
+    color: #92713c;
+    text-align: right;
+}
+
+.informations {
+    background: #f3f5f4;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 30px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #184d38;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+td {
+    padding: 18px 15px;
+    border-bottom: 1px solid #e4ebe7;
+}
+
+.total {
+    background: #184d38;
+    color: white;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 12px;
+    text-align: right;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.merci {
+    text-align: center;
+    color: #92713c;
+    margin: 35px 0;
+    font-size: 20px;
+}
+
+.actions {
+    text-align: center;
+    margin-top: 30px;
+}
+
+button, .retour {
+    display: inline-block;
+    background: #184d38;
+    color: white;
+    padding: 15px 22px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 5px;
+}
+
+footer {
+    text-align: center;
+    color: #79877f;
+    font-size: 12px;
+}
+
+@media print {
+    .actions {
+        display: none;
+    }
+
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .facture {
+        box-shadow: none;
+        max-width: 100%;
+    }
+
+    * {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="facture">
+
+    <div class="entete">
+        <div>
+            <h1>🍽 RestoManager</h1>
+            <p>Restaurant Management</p>
+        </div>
+
+        <div class="numero">
+            <h2>FACTURE</h2>
+            <p>N° {{ "%04d"|format(commande.id) }}</p>
+        </div>
+    </div>
+
+    <div class="informations">
+        <p><strong>Commande :</strong> #{{ commande.id }}</p>
+        <p><strong>Table :</strong> {{ commande.numero_table }}</p>
+        <p><strong>Date (UTC) :</strong> {{ commande.date_commande }}</p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Article</th>
+                <th>Quantité</th>
+                <th>Prix unitaire</th>
+                <th>Montant</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for article in articles %}
+            <tr>
+                <td>{{ article.nom }}</td>
+                <td>{{ article.quantite }}</td>
+                <td>{{ "%.2f"|format(article.prix) }} $</td>
+                <td>{{ "%.2f"|format(article.sous_total) }} $</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="total">
+        TOTAL : {{ "%.2f"|format(commande.total) }} $
+    </div>
+
+    <p class="merci">Merci de votre visite !</p>
+
+    <footer>
+        RestoManager © 2026 — Collège Boréal
+        <p>Projet INF1085 — Lyes Medjahed</p>
+        <p>Facture de démonstration — CAD, sans taxes</p>
+    </footer>
+
+    <div class="actions">
+        <button onclick="window.print()">🖨 Imprimer la facture</button>
+        <a class="retour" href="/#historique">Retour</a>
+    </div>
+
+</div>
+</body>
+</html>

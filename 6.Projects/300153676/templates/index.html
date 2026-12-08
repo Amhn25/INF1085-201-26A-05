@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestoManager</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <h1>🍽 RestoManager</h1>
+        <p>RESTAURANT MANAGEMENT</p>
+        <nav>
+            <a class="active" href="/">▦ Tableau de bord</a>
+            <a href="#menu">☰ Menu et plats</a>
+            <a href="#panier">🛒 Commandes</a>
+            <a href="#gestion-salle">▦ Gestion des tables</a>
+            <a href="#historique">▤ Facturation</a>
+        </nav>
+        <footer>INF1085 · Collège Boréal</footer>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <span class="subtitle">ESPACE ADMINISTRATION</span>
+                <h1>Tableau de bord</h1>
+                <p>Bienvenue dans votre espace de gestion.</p>
+            </div>
+            <span class="status">● Serveur en ligne</span>
+        </header>
+
+        <section class="banner">
+            <span>RESTOMANAGER</span>
+            <h2>Votre restaurant,<br>en toute simplicité.</h2>
+            <p>Gérez vos plats, commandes, tables et factures.</p>
+        </section>
+
+        <section class="stats">
+            <article>
+                <span>🛒 Commandes</span>
+                <h2>{{ nombre_commandes }}</h2>
+            </article>
+            <article>
+                <span>💰 Chiffre d'affaires</span>
+                <h2>{{ "%.2f"|format(chiffre_affaires) }} $</h2>
+            </article>
+            <article>
+                <span>🪑 Tables disponibles</span>
+                <h2>{{ tables_libres }} / 8</h2>
+            </article>
+            <article>
+                <span>🍽 Plats au menu</span>
+                <h2>{{ nombre_plats }}</h2>
+            </article>
+        </section>
+
+        <h2>Gestion du restaurant</h2>
+
+        <section class="modules">
+            <article id="menu">
+                <h2>🍔 Menu et plats</h2>
+                <p>Gérez votre carte et vos prix.</p>
+            </article>
+            <article id="commandes">
+                <h2>🛒 Commandes</h2>
+                <p>Enregistrez les commandes des clients.</p>
+            </article>
+            <article id="tables">
+                <h2>🪑 Gestion des tables</h2>
+                <p>Organisez votre salle de restauration.</p>
+            </article>
+            <article id="factures">
+                <h2>🧾 Facturation</h2>
+                <p>Consultez les factures et les ventes.</p>
+            </article>
+        </section>
+
+        
+<section class="menu-section">
+    <h2>Notre carte</h2>
+    <p>Découvrez les spécialités de notre restaurant.</p>
+
+    <div class="menu-grid">
+        {% for plat in plats %}
+        <article class="plat">
+        {% set photos = {
+    1: "salade.jpg",
+    2: "soupe.jpg",
+    3: "bruschetta.jpg",
+    4: "burger.jpg",
+    5: "pizza.jpg",
+    6: "poulet.jpg",
+    7: "saumon.jpg",
+    8: "pates.jpg",
+    9: "tiramisu.jpg",
+    10: "fondant.jpg",
+    11: "jus.jpg",
+    12: "cafe.jpg"
+} %}
+<img class="photo-plat"
+     src="/static/images/{{ photos[plat.id] }}"
+     alt="{{ plat.nom }}">
+            <span class="categorie">{{ plat.categorie }}</span>
+            <h3>{{ plat.nom }}</h3>
+            <strong>{{ "%.2f"|format(plat.prix) }} $</strong>
+<div class="commande-actions">
+    <label>Quantité</label>
+    <input type="number" id="qte-{{ plat.id }}"
+           value="1" min="1" max="99">
+    <button class="btn-ajouter"
+            data-id="{{ plat.id }}"
+            data-nom="{{ plat.nom }}"
+            data-prix="{{ plat.prix }}">
+        Ajouter au panier
+    </button>
+</div>
+
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+
+
+
+<section class="salle" id="gestion-salle">
+    <h2>Gestion de la salle</h2>
+    <p>{{ tables_libres }} tables disponibles sur 8</p>
+
+    <div class="tables-grid">
+        {% for table in tables %}
+        <article class="table-carte {{ 'libre' if table.statut == 'Libre' else 'occupee' }}">
+            <div class="table-icone">🪑</div>
+            <h3>Table {{ table.numero }}</h3>
+            <span>{{ 'Libre' if table.statut == 'Libre' else 'Occupée' }}</span>
+{% if table.statut == 'Occupee' %}
+<button class="btn-liberer"
+        onclick="libererTable({{ table.numero }})">
+    Libérer la table
+</button>
+{% endif %}
+
+        </article>
+        {% endfor %}
+    </div>
+</section>
+<section class="panier" id="panier">
+    <h2>🛒 Nouvelle commande</h2>
+    <p>Selectionnez une table pour votre commande.</p>
+
+    <label for="numero-table">Numero de table</label>
+    <select id="numero-table">
+        {% for numero in range(1, 9) %}
+        <option value="{{ numero }}">Table {{ numero }}</option>
+        {% endfor %}
+    </select>
+
+    <div id="contenu-panier">
+        Votre panier est vide.
+    </div>
+
+    <div class="total-panier">
+        Total : <span id="total-panier">0.00 $</span>
+    </div>
+
+    <button id="valider-commande" class="btn-ajouter" disabled>
+        Valider la commande
+    </button>
+</section>
+
+
+
+<section class="historique" id="historique">
+    <h2>🧾 Historique des commandes</h2>
+    <p>Consultez vos ventes et vos factures.</p>
+
+    <div class="historique-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Commande</th>
+                    <th>Table</th>
+                    <th>Date</th>
+                    <th>Montant</th>
+                    <th>Facture</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for commande in historique %}
+                <tr>
+                    <td>#{{ commande.id }}</td>
+                    <td>Table {{ commande.numero_table }}</td>
+                    <td>{{ commande.date_commande }}</td>
+                    <td>{{ "%.2f"|format(commande.total) }} $</td>
+                    <td>
+                        <a class="btn-facture"
+                           href="/facture/{{ commande.id }}">
+                            Voir la facture
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5">Aucune commande.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+<footer>RestoManager © 2026 — Projet INF1085</footer>
+    </main>
+<script src="/static/script.js"></script>
+</body>
+</html>
