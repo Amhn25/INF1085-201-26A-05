@@ -1,254 +1,164 @@
-# 📊 Projet – Serveur de monitoring Linux avec Grafana et Prometheus
+# 📊 6.Projects — Serveur de monitoring avec Prometheus et Grafana
 
-**Nom :** madjid bouamara 
-**Matricule :** 300157424 
-**Cours :** INF1085 – Administration Linux  
+| | |
+|---|---|
+| **Étudiant** | Madjid Bouamara |
+| **Matricule** | 300157424 |
+| **Cours** | INF1085 — Administration Linux |
+| **VM** | 105 `VM-300157424` — Ubuntu Server 24.04.5 — `10.7.236.193` |
+| **Grafana** | http://10.7.236.193:3000 |
 
 ---
 
 ## 🎯 Présentation du projet
 
-L'objectif de ce projet est de mettre en place un **serveur de monitoring Linux** permettant de surveiller l'état et les performances d'un serveur.
+J'ai installé sur ma VM un **serveur de monitoring** qui surveille en temps réel l'état du système Linux : CPU, mémoire, disque, réseau, uptime. Ce projet répond au RAC 3 du cours : *surveiller les performances et l'état du système*.
 
-La solution utilisera trois outils principaux :
+| Outil | Version | Port | Rôle |
+|---|---|---|---|
+| **Node Exporter** | paquet Ubuntu | `9100` | Lit les métriques du noyau Linux (`/proc`, `/sys`) et les expose en HTTP |
+| **Prometheus** | 2.45.3 | `9090` | Interroge Node Exporter à intervalle régulier et stocke les métriques (base de séries temporelles) |
+| **Grafana** | 13.3.2 | `3000` | Interroge Prometheus et affiche les tableaux de bord |
 
-- **Node Exporter** pour récupérer les informations du système Linux ;
-- **Prometheus** pour collecter et conserver les métriques ;
-- **Grafana** pour afficher les métriques dans des tableaux de bord.
+## 🏗️ Architecture
 
-Cette solution permettra de surveiller facilement le serveur depuis une interface Web.
+```text
+            VM-300157424 (10.7.236.193)
+┌──────────────────────────────────────────────────┐
+│                                                  │
+│  Noyau Linux ──► Node Exporter :9100             │
+│                        ▲                         │
+│                        │ collecte toutes les 15 s│
+│                  Prometheus :9090                │
+│                        ▲                         │
+│                        │ requêtes PromQL         │
+│                   Grafana :3000                  │
+└────────────────────────┬─────────────────────────┘
+                         │ HTTP
+                  Navigateur (mon PC)
+```
 
 ---
 
-## 🧰 Technologies utilisées
+## 1️⃣ Installation de Prometheus et Node Exporter
 
-| Technologie | Rôle |
+Connexion à la VM depuis PowerShell : `ssh ubuntu@10.7.236.193`
+
+```bash
+sudo apt update
+sudo apt install -y prometheus prometheus-node-exporter
+systemctl status prometheus prometheus-node-exporter --no-pager | grep -E "●|Active"
+```
+
+![Installation Prometheus](images/01-install-prometheus.png)
+
+Les deux services sont `active (running)` et démarrent automatiquement avec la VM (*enabled*). La configuration d'Ubuntu (`/etc/prometheus/prometheus.yml`) contient déjà deux cibles :
+
+| job | cible | intervalle |
+|---|---|---|
+| `prometheus` | `localhost:9090` | 5 s |
+| `node` | `localhost:9100` | 15 s |
+
+---
+
+## 2️⃣ Installation de Grafana
+
+Grafana n'est pas dans les dépôts d'Ubuntu. J'ai ajouté le **dépôt officiel de Grafana**, avec sa clé GPG :
+
+```bash
+sudo apt install -y apt-transport-https wget gpg
+sudo mkdir -p /etc/apt/keyrings
+wget -q -O - https://apt.grafana.com/gpg.key | gpg --dearmor | sudo tee /etc/apt/keyrings/grafana.gpg > /dev/null
+echo "deb [signed-by=/etc/apt/keyrings/grafana.gpg] https://apt.grafana.com stable main" | sudo tee /etc/apt/sources.list.d/grafana.list
+sudo apt update
+sudo apt install -y grafana
+sudo systemctl enable --now grafana-server
+```
+
+| Commande | Rôle |
 |---|---|
-| **Ubuntu Server** | Système d'exploitation du serveur |
-| **Node Exporter** | Récupération des métriques Linux |
-| **Prometheus** | Collecte et stockage des métriques |
-| **Grafana** | Création des tableaux de bord |
-| **SSH** | Administration du serveur à distance |
-| **Navigateur Web** | Consultation de Grafana et Prometheus |
+| `gpg --dearmor` → `/etc/apt/keyrings/grafana.gpg` | Enregistre la clé qui permet à `apt` de vérifier que les paquets viennent bien de Grafana |
+| `signed-by=…` | Limite cette clé au seul dépôt Grafana (bonne pratique de sécurité) |
+| `systemctl enable --now` | Démarre le service **et** l'active au démarrage. Le paquet ne le démarre pas tout seul (« NOT starting on installation ») |
+
+![Installation Grafana](images/02-install-grafana.png)
 
 ---
 
-## 🏗️ Architecture prévue
+## 3️⃣ Vérification de Prometheus
+
+> 💡 **Problème rencontré :** `http://10.7.236.193:9090/targets` renvoie **404 page not found**. Le paquet Prometheus d'Ubuntu est compilé **sans l'interface web**. Le serveur fonctionne pourtant : j'ai vérifié les cibles par l'**API**.
 
 ```text
-┌──────────────────────────┐
-│      Serveur Linux       │
-│                          │
-│      Node Exporter       │
-│   CPU / RAM / Disque     │
-│       Réseau / Uptime    │
-└────────────┬─────────────┘
-             │
-             │ Métriques
-             ▼
-┌──────────────────────────┐
-│        Prometheus        │
-│                          │
-│  Collecte et conserve    │
-│      les métriques       │
-└────────────┬─────────────┘
-             │
-             │ Source de données
-             ▼
-┌──────────────────────────┐
-│          Grafana         │
-│                          │
-│   Graphiques et tableaux │
-│         de bord          │
-└────────────┬─────────────┘
-             │
-             ▼
-      🌐 Navigateur Web
+http://10.7.236.193:9090/api/v1/targets?state=active
 ```
 
----
+Les deux cibles `node` et `prometheus` sont en `"health":"up"` :
 
-## 📈 Informations surveillées
-
-Le serveur de monitoring permettra notamment de surveiller :
-
-- 🖥️ l'utilisation du processeur **CPU** ;
-- 🧠 l'utilisation de la mémoire **RAM** ;
-- 💾 l'utilisation de l'espace disque ;
-- 🌐 l'activité du réseau ;
-- ⚙️ la charge du système ;
-- ⏱️ le temps de fonctionnement du serveur (**uptime**) ;
-- 📊 l'évolution des performances dans le temps.
+![Prometheus targets](images/03-prometheus-targets.png)
 
 ---
 
-## 🔄 Fonctionnement
+## 4️⃣ Configuration de Grafana
 
-### 1. Node Exporter
+1. `http://10.7.236.193:3000`, connexion avec `admin` / `admin`, puis **changement du mot de passe par défaut**.
+2. **Connections → Data sources → Add → Prometheus**, URL `http://localhost:9090`, puis **Save & test**.
 
-**Node Exporter** sera installé sur le serveur Linux.
+![Data source](images/04-datasource-ok.png)
 
-Son rôle sera de récupérer différentes informations sur le système comme :
+3. **Dashboards → New → Import**, ID **1860** (*Node Exporter Full*, tableau de bord communautaire de Grafana.com).
 
-```text
-CPU
-RAM
-Disque
-Réseau
-Uptime
-Charge système
+![Import 1860](images/05-import-1860.png)
+
+---
+
+## 5️⃣ Résultat : tableau de bord de ma VM
+
+![Dashboard](images/06-dashboard.png)
+
+| Indicateur | Valeur |
+|---|---|
+| Nodename | `vm-300157424` |
+| CPU Cores / RAM / Swap | 2 / 4 Gio / 3 Gio |
+| RootFS | 15 Gio, utilisé à 60 % |
+| Utilisation de la RAM | ≈ 20 % |
+| Uptime | ≈ 2 h |
+
+---
+
+## 6️⃣ Test : le monitoring détecte une charge CPU
+
+Pour prouver que la surveillance fonctionne, j'ai saturé les 2 cœurs pendant 90 secondes :
+
+```bash
+for i in 1 2; do timeout 90 yes > /dev/null & done
+sleep 5; top -bn1 | head -12
+ss -tlnp | grep -E "9090|9100|3000"
 ```
 
----
+- `top` montre `0.0 id` (0 % d'inactivité) et deux processus `yes` ;
+- `ss` montre les trois services à l'écoute sur **9090**, **9100** et **3000**.
 
-### 2. Prometheus
+![Test de charge](images/07-test-charge.png)
 
-**Prometheus** récupérera régulièrement les métriques fournies par Node Exporter.
+Dans Grafana, après **Refresh**, la jauge **CPU Busy** passe à **79 %** et le graphique **CPU Basic** fait un **pic vers 100 % à 17 h 01**, exactement au moment du test. La charge redescend toute seule après 90 s grâce à `timeout`.
 
-Il permettra de :
-
-- collecter les données ;
-- conserver les métriques ;
-- effectuer des requêtes ;
-- fournir les données à Grafana.
-
----
-
-### 3. Grafana
-
-**Grafana** sera utilisé comme interface graphique.
-
-Il permettra de transformer les métriques de Prometheus en :
-
-- graphiques ;
-- statistiques ;
-- indicateurs ;
-- tableaux de bord.
-
-Les informations pourront être consultées depuis un navigateur Web.
-
----
-
-## 🌐 Services prévus
-
-Les principaux services du projet seront :
-
-| Service | Port par défaut | Fonction |
-|---|---:|---|
-| SSH | `22` | Administration à distance |
-| Node Exporter | `9100` | Exposition des métriques Linux |
-| Prometheus | `9090` | Collecte et consultation des métriques |
-| Grafana | `3000` | Interface Web de monitoring |
-
----
-
-## 🧪 Tests prévus
-
-Une fois l'installation terminée, plusieurs tests seront réalisés.
-
-### Vérification des services
-
-Je vérifierai que les différents services sont actifs et fonctionnent correctement.
-
-### Vérification de Prometheus
-
-Prometheus devra reconnaître le serveur surveillé et recevoir les métriques de Node Exporter.
-
-### Vérification de Grafana
-
-Prometheus sera ajouté comme source de données dans Grafana.
-
-Un tableau de bord permettra ensuite de visualiser les métriques du serveur.
-
-### Test de charge
-
-Un test pourra également être réalisé pour augmenter temporairement l'utilisation du CPU ou de la mémoire.
-
-L'objectif sera d'observer le changement directement dans les graphiques Grafana.
+![Pic CPU dans Grafana](images/08-pic-cpu-grafana.png)
 
 ---
 
 ## 🔐 Sécurité
 
-Une attention particulière sera portée à la sécurité du serveur.
+- Le mot de passe par défaut de Grafana (`admin`/`admin`) a été changé dès la première connexion.
+- Le dépôt Grafana est vérifié par une clé GPG (`signed-by`).
+- Les ports 9090 et 9100 n'ont pas besoin d'être exposés : seul Grafana (3000) sert à l'utilisateur. Une amélioration possible serait de les limiter à `localhost` avec `ufw`.
 
-Les éléments suivants seront vérifiés :
+## 🚀 Améliorations possibles
 
-- accès au serveur avec SSH ;
-- utilisation d'un compte administrateur approprié ;
-- vérification des ports utilisés ;
-- configuration du pare-feu si nécessaire ;
-- accès contrôlé à l'interface Grafana ;
-- vérification de l'état des services.
+- Ajouter des **alertes** Grafana (par exemple CPU > 90 % pendant 5 min, ou disque > 85 %) envoyées par courriel ;
+- surveiller **plusieurs VM** en ajoutant leur Node Exporter dans `prometheus.yml` ;
+- mettre Grafana derrière **Nginx en HTTPS**.
 
----
+## ✅ Conclusion
 
-## 🎯 Résultat attendu
-
-À la fin du projet, le serveur devra être capable de :
-
-- ✅ récupérer automatiquement les métriques Linux ;
-- ✅ surveiller le CPU ;
-- ✅ surveiller la mémoire RAM ;
-- ✅ surveiller l'espace disque ;
-- ✅ surveiller l'activité réseau ;
-- ✅ surveiller l'uptime du serveur ;
-- ✅ collecter les données avec Prometheus ;
-- ✅ utiliser Prometheus comme source de données Grafana ;
-- ✅ afficher les informations dans un dashboard Grafana ;
-- ✅ consulter le monitoring depuis un navigateur Web ;
-- ✅ observer les performances du serveur en temps réel.
-
----
-
-## 📸 Documentation
-
-Toutes les étapes importantes du projet seront documentées dans ce README.
-
-Les captures d'écran seront placées dans :
-
-```text
-6.Projects/300150564/images/
-```
-
-Elles permettront de montrer :
-
-- l'installation des services ;
-- leur configuration ;
-- leur état ;
-- Prometheus ;
-- Node Exporter ;
-- Grafana ;
-- les tableaux de bord ;
-- les tests réalisés ;
-- le résultat final.
-
----
-
-## 📁 Structure du projet
-
-```text
-6.Projects/
-└── 300150564/
-    ├── README.md
-    └── images/
-        └── .gitkeep
-```
-
----
-
-## 🚧 État du projet
-
-🟡 **Projet en préparation**
-
-La structure du projet et l'architecture de la solution ont été définies.
-
-Les étapes d'installation, de configuration, de vérification et les captures d'écran seront ajoutées progressivement pendant la réalisation du projet.
-
----
-
-## 🏁 Conclusion prévue
-
-Ce projet permettra de mettre en pratique plusieurs notions importantes du cours **INF1085 – Administration Linux**, notamment l'administration d'un serveur Linux, les services, le réseau, la sécurité et la surveillance des ressources système.
-
-L'objectif final est d'obtenir une solution de monitoring fonctionnelle permettant de visualiser simplement l'état et les performances d'un serveur Linux avec **Prometheus et Grafana**.
+Ma VM héberge une chaîne complète de monitoring : **Node Exporter** collecte les métriques du système, **Prometheus** les stocke et **Grafana** les affiche. Le test de charge montre que l'outil détecte en temps réel un problème de performance, ce qu'un administrateur Linux doit savoir faire pour diagnostiquer un serveur.
