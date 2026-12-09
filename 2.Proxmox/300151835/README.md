@@ -2,6 +2,11 @@
 
 **INF1085 · 300151835**
 
+## Accès au serveur vérifié
+
+Le 8 décembre 2026, l’interface Web du nœud `server198` s’est ouverte à `https://10.7.236.198:8006/`. Elle affichait **Proxmox Virtual Environment 9.2.2**. La VM `201 (Liza-VM)` était visible et sa console s’ouvrait. Le [devoir 3.VMs](../../3.VMs/300151835/README.md) contient la capture de sa configuration dans Proxmox. La procédure suivante décrit les étapes d’installation et les commandes à exécuter sur l’hôte.
+
+
 1. Confirmer le disque d’installation sur le serveur du groupe 2. Le réseau du labo est `10.7.236.0/23`, la passerelle `10.7.237.1` et le DNS `8.8.8.8`.
 2. Sur le serveur attribué, démarrer l’ISO de Proxmox VE 9 avec les paramètres validés en classe. Choisir le disque système confirmé, configurer le nom d’hôte et le réseau, puis installer et redémarrer.
 3. Ouvrir l’interface HTTPS sur le port 8006. Dans le terminal de l’hôte, relever les valeurs affichées.
