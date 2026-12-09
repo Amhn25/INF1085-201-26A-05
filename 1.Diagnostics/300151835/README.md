@@ -8,6 +8,7 @@ Sur `server198`, le résumé Proxmox affiche deux sockets équipés de processeu
 
 Ce relevé décrit la configuration en service. Les voyants et le test POST avec chaque processeur séparément restent à relever sur le serveur physique.
 
+<img width="1361" height="516" alt="image" src="https://github.com/user-attachments/assets/8a0f50f0-2433-4a3a-be9e-64a09db58499" />
 
 1. Relever les voyants et messages du HP ProLiant DL360 G6. Noter s’il passe le POST, le test automatique au démarrage.
 2. Avec le professeur, couper l’alimentation avant toute manipulation. Vérifier une configuration de référence qui démarre avec un processeur et un module mémoire dans le premier socket.
