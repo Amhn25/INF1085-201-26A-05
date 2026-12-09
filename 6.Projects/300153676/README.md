@@ -39,13 +39,34 @@ python app.py
 
 Pour la table 1, j’ai ajouté un Burger Signature (18,99 $), une Pizza Margherita (16,99 $) et un jus d’orange (4,99 $). La commande nº 1 totalise 40,97 $. La vérification SQLite montre une commande et trois lignes de détail.
 
-| Étape | Capture |
-|---|---|
-| Choisir parmi les 12 plats et boissons | [Menu](images/02-menu-restaurant.png) |
-| Vérifier le panier de la table 1 | [Panier](images/03-panier-commande.png) |
-| Enregistrer la commande | [Confirmation](images/04-commande-validee.png) |
-| Retrouver la commande dans SQLite | [Vérification SQLite](images/05-verification-sqlite.png) |
-| Voir la table 1 occupée | [Gestion de la salle](images/06-gestion-des-tables.png) |
-| Libérer la table 1 | [Huit tables disponibles](images/07-table-liberee.png) |
-| Consulter les articles et le total | [Facture nº 0001](images/08-facture-restaurant.png) |
-| Retrouver la facture dans l’historique | [Historique des commandes](images/09-historique-commandes.png) |
+### Choisir parmi les 12 plats et boissons
+
+![Menu](images/02-menu-restaurant.png)
+
+### Vérifier le panier de la table 1
+
+![Panier](images/03-panier-commande.png)
+
+### Enregistrer la commande
+
+![Confirmation](images/04-commande-validee.png)
+
+### Retrouver la commande dans SQLite
+
+![Vérification SQLite](images/05-verification-sqlite.png)
+
+### Voir la table 1 occupée
+
+![Gestion de la salle](images/06-gestion-des-tables.png)
+
+### Libérer la table 1
+
+![Huit tables disponibles](images/07-table-liberee.png)
+
+### Consulter les articles et le total
+
+![Facture nº 0001](images/08-facture-restaurant.png)
+
+### Retrouver la facture dans l’historique
+
+![Historique des commandes](images/09-historique-commandes.png)
