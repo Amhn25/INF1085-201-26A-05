@@ -2,18 +2,21 @@
 
 **INF1085 · 300151835**
 
-## VM attribuée et vérifications
+## Résultat observé sur Proxmox
 
-Le [tableau du cours](../../3.VMs/.scripts/Check.md) indique le **VMID 201** pour le matricule 300151835 sur le nœud `10.7.236.198`. Dans la procédure ci-dessous, remplacer `VMID` par `201`.
+Le 8 décembre 2026, sur `server198`, j’ai déplacé le disque système `scsi0` de 40 Gio de **201 (Liza-VM)** via **Hardware → Disk Action → Move Storage**. La tâche **VM 201 - Move disk** affiche **OK**.
 
-```bash
-qm status 201
-qm config 201
-pvesm status
-```
+| Vérification dans Hardware | Volume |
+| --- | --- |
+| Disque actif avant | `local-lvm:vm-201-disk-0` |
+| Disque actif après | `nvme-storage:vm-201-disk-0` |
+| Copie source conservée comme `Unused Disk 0` | `local-lvm:vm-201-disk-0` |
 
-Vérifier l’identifiant du disque actif dans `qm config 201` avant le déplacement. Joindre la configuration avant/après et la preuve du démarrage. La migration et ses résultats restent à vérifier sur le serveur.
+La VM est restée démarrée pendant la migration. Le [tableau du cours](../../3.VMs/.scripts/Check.md) confirme le **VMID 201**.
 
+## Procédure en ligne de commande
+
+Dans les commandes ci-dessous, utiliser `201` comme VMID.
 
 1. Sur l’hôte Proxmox attribué, confirmer le VMID, le disque à déplacer et l’espace libre sur `nvme-storage`.
 
