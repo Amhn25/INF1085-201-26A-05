@@ -1,97 +1,147 @@
-
-# Création et configuration d'une machine virtuelle Ubuntu
+# Laboratoire 3 – Création et configuration d'une machine virtuelle Ubuntu
 
 ## Informations générales
 
 - Étudiante : Hana Rekhila
 - Matricule : 300155466
 - Cours : INF1085-201-26A-05
+- Session : Automne 2026
 - Environnement : Proxmox VE 9.2.2
 
 ## 1. Objectif du laboratoire
 
-L'objectif de ce laboratoire est de configurer une machine virtuelle Ubuntu sur Proxmox, de lui attribuer une adresse IP statique et de vérifier son accessibilité à distance avec SSH.
+L'objectif de ce laboratoire est de créer une machine virtuelle Ubuntu sur Proxmox, de configurer son réseau avec une adresse IP statique et de vérifier son accessibilité à distance avec SSH.
 
-## 2. Configuration de la machine virtuelle
+## 2. Informations de la machine virtuelle
 
-| Élément | Configuration |
+| Paramètre | Valeur |
 |---|---|
-| Serveur Proxmox | server46 |
+| Serveur | server46 |
 | ID de la VM | 108 |
 | Nom de la VM | hana |
-| Système | Ubuntu 24.04 LTS |
+| Système d'exploitation | Ubuntu 24.04 LTS |
 | Utilisateur | ubuntu |
 | Interface réseau | ens18 |
-| Adresse IP statique | 10.7.236.178 |
-| Masque réseau | /23 |
+| Adresse IP statique | 10.7.236.178/23 |
+| Masque réseau | 255.255.254.0 |
 | Passerelle | 10.7.237.1 |
 | DNS | 8.8.8.8 |
 
-![Machine virtuelle Proxmox](images/vm-108.png)
+## 3. Création de la machine virtuelle
 
-## 3. Démarrage de la machine virtuelle
+Dans l'interface Proxmox, j'ai créé une nouvelle machine virtuelle avec le numéro 108 et le nom hana.
 
-J'ai démarré ma machine virtuelle dans Proxmox et je me suis connectée avec l'utilisateur ubuntu.
+![Création de la VM](01-creation-vm.png)
 
-![Connexion Ubuntu](images/connexion-console.png)
+### Configuration du stockage
 
-## 4. Vérification de la configuration réseau initiale
+Configuration du disque virtuel destiné à recevoir le système Ubuntu.
 
-J'ai vérifié les interfaces réseau avec la commande suivante :
+![Configuration du stockage](02-stockage.png)
+
+### Configuration de la mémoire
+
+Attribution de la mémoire vive à la machine virtuelle.
+
+![Configuration de la mémoire](04-memoire.png)
+
+### Configuration du réseau
+
+Configuration de la carte réseau virtuelle pour permettre la communication avec le réseau du collège.
+
+![Configuration du réseau](05-network.png)
+
+### Confirmation de la création
+
+Vérification des paramètres avant de terminer la création de la machine virtuelle.
+
+![Confirmation de la création](06-confirmation-vm.png)
+
+## 4. Installation d'Ubuntu
+
+### Démarrage de l'installation
+
+Après la création de la machine virtuelle, j'ai démarré l'installation du système Ubuntu.
+
+![Démarrage Ubuntu](09-demarrage-ubuntu.png)
+
+### Partitionnement du disque
+
+Configuration du stockage avec LVM pendant l'installation.
+
+![Partitionnement LVM](10-partitionnement-lvm.png)
+
+### Configuration du profil
+
+Création du compte utilisateur ubuntu et configuration du nom de la machine hana.
+
+![Configuration du profil](11-configuration-profil.png)
+
+### Configuration du serveur SSH
+
+Configuration du service SSH afin de pouvoir accéder à la machine virtuelle à distance.
+
+![Configuration SSH](12-configuration-ssh.png)
+
+### Fin de l'installation
+
+Une fois l'installation terminée, la machine virtuelle est prête à être utilisée.
+
+![Installation terminée](13-installation-terminee.png)
+
+## 5. Première connexion
+
+Après l'installation, je me suis connectée à Ubuntu avec mon compte utilisateur.
+
+![Première connexion](14-premiere-connexion.png)
+
+Pour vérifier la configuration réseau initiale, j'ai utilisé les commandes suivantes :
 
 ```bash
 ip a
-```
-
-![Adresse IP initiale](images/ip-dhcp.png)
-
-J'ai ensuite vérifié la table de routage.
-
-```bash
 ip route
 ```
 
-![Table de routage initiale](images/route-dhcp.png)
+La machine virtuelle avait initialement reçu l'adresse IP 10.7.237.175 automatiquement par DHCP.
 
-L'adresse IP initiale 10.7.237.175 était attribuée automatiquement par DHCP. Elle devait être remplacée par l'adresse statique attribuée par le professeur.
+Cette adresse était temporaire et devait être remplacée par l'adresse attribuée par le professeur.
 
-## 5. Mise à jour du système
+## 6. Mise à jour du système
 
-J'ai effectué la mise à jour des paquets Ubuntu.
+J'ai mis à jour les paquets Ubuntu avec les commandes suivantes :
 
 ```bash
 sudo apt update
 sudo apt upgrade -y
 ```
 
-## 6. Connexion SSH depuis PowerShell
-
-Pour faciliter l'exécution des commandes, je me suis connectée temporairement avec l'adresse IP initiale.
-
-```powershell
-ssh ubuntu@10.7.237.175
-```
-
-![Connexion SSH](images/connexion-ssh.png)
+Les mises à jour permettent de maintenir le système à jour et d'améliorer sa sécurité.
 
 ## 7. Configuration de l'adresse IP statique
 
-J'ai identifié le fichier de configuration réseau.
+L'adresse IP attribuée par le professeur est :
+
+**10.7.236.178/23**
+
+Pour identifier le fichier de configuration réseau :
 
 ```bash
 ls /etc/netplan/
-sudo cat /etc/netplan/*.yaml
 ```
 
-![Configuration DHCP](images/netplan-dhcp.png)
+Pour consulter la configuration initiale :
 
-J'ai modifié le fichier Netplan.
+```bash
+sudo cat /etc/netplan/50-cloud-init.yaml
+```
+
+Pour modifier la configuration :
 
 ```bash
 sudo nano /etc/netplan/50-cloud-init.yaml
 ```
 
-Voici la nouvelle configuration :
+J'ai désactivé le DHCP et configuré les paramètres suivants :
 
 ```yaml
 network:
@@ -109,96 +159,93 @@ network:
           - 8.8.8.8
 ```
 
-![Configuration IP statique](images/configuration-statique.png)
+![Configuration réseau](15-configuration-reseau.png)
 
-## 8. Désactivation de la configuration réseau Cloud-Init
-
-Pour éviter que Cloud-Init modifie ma configuration réseau, j'ai exécuté la commande suivante :
+Pour empêcher Cloud-Init de remplacer la configuration réseau :
 
 ```bash
 echo 'network: {config: disabled}' | sudo tee /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
 ```
 
-J'ai ensuite validé la configuration.
+Pour vérifier et appliquer la configuration :
 
 ```bash
 sudo netplan generate
-```
-
-![Validation de Netplan](images/validation-netplan.png)
-
-## 9. Application de la configuration réseau
-
-```bash
 sudo netplan apply
 ```
 
-La connexion SSH a été interrompue à cause du changement d'adresse IP.
+La connexion SSH initiale a été interrompue à la suite du changement d'adresse IP.
 
-![Application de Netplan](images/application-netplan.png)
+## 8. Connexion SSH depuis PowerShell
 
-## 10. Connexion SSH avec la nouvelle adresse IP
-
-Depuis PowerShell, je me suis reconnectée avec la nouvelle adresse IP.
+Depuis Windows PowerShell, je me suis reconnectée à la machine virtuelle avec sa nouvelle adresse IP :
 
 ```powershell
 ssh ubuntu@10.7.236.178
 ```
 
-La connexion SSH a réussi.
+La connexion SSH a réussi avec le compte ubuntu.
 
-![Connexion avec la nouvelle adresse IP](images/connexion-nouvelle-ip.png)
+Cette connexion permet d'administrer la machine virtuelle sans utiliser directement la console Proxmox.
 
-## 11. Vérification finale de l'adresse IP
+## 9. Vérification de la configuration réseau
+
+### Vérification de l'adresse IP
 
 ```bash
 ip a
 ```
 
-Résultat :
+Résultat obtenu :
 
-- Interface : ens18
-- Adresse IP : 10.7.236.178/23
-- État : UP
-- Adresse IP statique
+```text
+inet 10.7.236.178/23
+```
 
-![Vérification de l'adresse IP](images/configuration-ip-statique.png)
+L'interface ens18 possède maintenant l'adresse IP statique attribuée par le professeur.
 
-## 12. Vérification de la passerelle
+### Vérification de la passerelle
 
 ```bash
 ip route
 ```
 
-Résultat :
+Résultat obtenu :
 
 ```text
 default via 10.7.237.1 dev ens18 proto static
 10.7.236.0/23 dev ens18 proto kernel scope link src 10.7.236.178
 ```
 
-![Vérification de la passerelle](images/verification-route.png)
+![Vérification de la route](16-ip-route.png)
 
-## 13. Test de connectivité
-
-J'ai utilisé la commande suivante pour tester la connexion Internet.
+### Vérification de la connexion Internet
 
 ```bash
 ping -c 4 8.8.8.8
 ```
 
-## 14. Résultats obtenus
+Cette commande permet de vérifier la communication avec Internet.
 
-- Machine virtuelle Ubuntu opérationnelle.
-- Système mis à jour.
-- DHCP désactivé.
-- Adresse IP statique correctement configurée.
-- Passerelle configurée.
-- DNS configuré.
-- Connexion SSH fonctionnelle depuis PowerShell.
+Le test réalisé avant le changement d'adresse IP a confirmé une connexion Internet fonctionnelle. Ce test doit être répété avec la nouvelle adresse statique.
 
-## Conclusion
+## 10. Résultats
 
-Ce laboratoire m'a permis de comprendre la configuration réseau d'une machine virtuelle Ubuntu sur Proxmox. J'ai appris à utiliser Netplan pour configurer une adresse IP statique et à me connecter à distance avec SSH depuis PowerShell.
+| Vérification | Résultat |
+|---|---|
+| Création de la VM 108 | Réussie |
+| Installation Ubuntu | Réussie |
+| Mise à jour du système | Réussie |
+| Configuration IP statique | Réussie |
+| Désactivation du DHCP | Réussie |
+| Configuration de la passerelle | Réussie |
+| Connexion SSH depuis PowerShell | Réussie |
+| Test Internet avec la nouvelle IP | À vérifier |
 
-Ma machine virtuelle est accessible avec l'adresse IP 10.7.236.178 attribuée par le professeur.
+## 11. Conclusion
+
+Ce laboratoire m'a permis de créer et de configurer une machine virtuelle Ubuntu dans Proxmox.
+
+J'ai appris à installer un système Linux, à configurer une adresse IP statique avec Netplan et à utiliser SSH depuis PowerShell.
+
+Ma machine virtuelle possède maintenant l'adresse IP 10.7.236.178 attribuée par le professeur et elle est accessible à distance.
