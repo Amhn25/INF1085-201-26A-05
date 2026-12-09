@@ -2,6 +2,23 @@
 
 **INF1085 · 300151835**
 
+## Configuration vérifiée dans Proxmox
+
+| Élément | Valeur observée |
+| --- | --- |
+| VM | `201 (Liza-VM)` |
+| Nœud | `server198` |
+| Processeurs et mémoire | 2 vCPU, 4 Gio |
+| Réseau virtuel | VirtIO sur `vmbr0` |
+| Disque `scsi0` | 40 Gio sur `nvme-storage` |
+| Disque `scsi1` | 32 Gio sur `local-lvm`, prévu pour Ubuntu |
+| Média d’installation | Ubuntu Server 24.04.3 LTS |
+
+![Configuration matérielle de Liza-VM dans Proxmox](https://github.com/user-attachments/assets/462d1aba-1057-4697-96aa-54f6b18333b5)
+
+La console de la VM s’ouvre sur l’installateur Ubuntu. L’adresse `10.7.236.173` est celle attribuée par le cours. La configuration dans Ubuntu et la connexion SSH restent à vérifier après l’installation.
+
+
 1. Ouvrir Proxmox sur le serveur du groupe. Si la VM attribuée existe, ouvrir sa console. Si elle doit être créée, choisir **Create VM**.
 2. Pour une nouvelle VM, choisir un VMID libre et un nom, par exemple `linux-300151835`. Sélectionner l’ISO Linux, le CPU, la mémoire, le disque et le bridge selon les consignes du groupe.
 3. Démarrer la VM et ouvrir une session dans sa console. Installer Linux si la VM est neuve.
