@@ -13,6 +13,7 @@ Le 8 décembre 2026, sur `server198`, j’ai déplacé le disque système `scsi0
 | Copie source conservée comme `Unused Disk 0` | `local-lvm:vm-201-disk-0` |
 
 La VM est restée démarrée pendant la migration. Le [tableau du cours](../../3.VMs/.scripts/Check.md) confirme le **VMID 201**.
+<img width="1431" height="598" alt="image" src="https://github.com/user-attachments/assets/462d1aba-1057-4697-96aa-54f6b18333b5" />
 
 ## Procédure en ligne de commande
 
