@@ -2,6 +2,19 @@
 
 **INF1085 · 300151835**
 
+## VM attribuée et vérifications
+
+Le [tableau du cours](../../3.VMs/.scripts/Check.md) indique le **VMID 201** pour le matricule 300151835 sur le nœud `10.7.236.198`. Dans la procédure ci-dessous, remplacer `VMID` par `201`.
+
+```bash
+qm status 201
+qm config 201
+pvesm status
+```
+
+Vérifier l’identifiant du disque actif dans `qm config 201` avant le déplacement. Joindre la configuration avant/après et la preuve du démarrage. La migration et ses résultats restent à vérifier sur le serveur.
+
+
 1. Sur l’hôte Proxmox attribué, confirmer le VMID, le disque à déplacer et l’espace libre sur `nvme-storage`.
 
 ```bash
