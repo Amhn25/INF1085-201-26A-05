@@ -2,6 +2,13 @@
 
 **INF1085 · 300151835**
 
+## Relevé du serveur en fonctionnement
+
+Sur `server198`, le résumé Proxmox affiche deux sockets équipés de processeurs Intel Xeon E5540 à 2,53 GHz, huit processeurs logiques visibles, 62,79 Gio de RAM et un démarrage en mode Legacy BIOS. Le serveur répond et héberge la VM 201.
+
+Ce relevé décrit la configuration en service. Les voyants et le test POST avec chaque processeur séparément restent à relever sur le serveur physique.
+
+
 1. Relever les voyants et messages du HP ProLiant DL360 G6. Noter s’il passe le POST, le test automatique au démarrage.
 2. Avec le professeur, couper l’alimentation avant toute manipulation. Vérifier une configuration de référence qui démarre avec un processeur et un module mémoire dans le premier socket.
 3. Tester CPU2 seul dans ce même socket avec le même module mémoire. Si le POST réussit, examiner le deuxième socket et son circuit mémoire. Si le POST échoue avec CPU2 mais réussit avec le processeur de référence, CPU2 devient le suspect principal.
