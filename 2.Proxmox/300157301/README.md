@@ -1,7 +1,7 @@
 # Laboratoire 2 – Installation de Proxmox VE 9
 
 **Cours :** INF1085 – Administration Linux  
-**Étudiant :** 300157301  
+**Étudiant :** Abdenour Mehani 300157301  
 **Établissement :** Collège Boréal
 
 ---
