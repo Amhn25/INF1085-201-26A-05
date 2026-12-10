@@ -66,4 +66,4 @@ Le disque principal de la VM 104 a été déplacé de local-lvm vers nvme-storag
 
 ## Capture de la migration
 
-![Le disque vm-104-disk-0 apparaît sur nvme-storage, au format raw et avec une taille de 32 Gio.](images/Capture%20d%27%C3%A9cran%202026-12-10%20142526.png)
+(images/Capture%20d%27%C3%A9cran%202026-12-10%20142526.png)
