@@ -139,7 +139,7 @@ Ne supprime pas l'ancienne copie. Conserve-la jusqu'à ce que le disque NVMe ait
 Ne pas supprimer l’ancien disque dans ce labo; le conserver jusqu’à validation explicite du professeur.
 ```
 
-Cette opération libère l'espace occupé sur `local-lvm`. Elle ne doit être faite qu'après vérification du nouveau disque.
+Ne supprime pas cette copie pendant le laboratoire. Garde-la jusqu’à ce que la VM ait démarré sur nvme-storage et que le professeur ait confirmé que tu peux la retirer. l'espace occupé sur `local-lvm`. 
 
 ## 🧱 Vérification LVM
 
