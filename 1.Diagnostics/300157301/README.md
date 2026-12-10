@@ -1,6 +1,6 @@
 # 🔌 Travail 1 – Diagnostics d'un serveur HP ProLiant DL360 G6
 
-**Étudiant :** MEHANI ABDENOUR 300157301  
+**Étudiant :** ABDENOUR MEHANI 300157301  
 **Cours :** INF1085 – Administration Linux  
 **Établissement :** Collège Boréal
 
