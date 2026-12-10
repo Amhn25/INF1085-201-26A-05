@@ -6,4 +6,8 @@ Après le retrait de l’ISO, la machine a démarré sur son disque et la connex
 
 ## Capture de la console Ubuntu
 
-![Nom d’hôte, processeurs, mémoire et volumes](ubuntu-console.jpeg)
+![Nom d’hôte, processeurs, mémoire et volumes](images/ubuntu-console.png)
+
+## Configuration matérielle dans Proxmox
+
+![Deux vCPU, 2 Gio de RAM et disque NVMe de 32 Gio](images/vm108-materiel-proxmox.png)
