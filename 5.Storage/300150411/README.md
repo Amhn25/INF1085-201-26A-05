@@ -63,4 +63,4 @@ Ces commandes sont proposées pour refaire l’analyse. Les résultats de comman
 
 ## Capture de la migration
 
-![Dans Proxmox, le volume vm-104-disk-0 apparaît sur nvme-storage au format raw et avec une taille de 32 Gio.](images/Screenshot 2026-12-10 142526.png) 
+![Dans Proxmox, le volume vm-104-disk-0 apparaît sur nvme-storage au format raw et avec une taille de 32 Gio.](images/Screenshot%202026-12-10%20142526.png) 
