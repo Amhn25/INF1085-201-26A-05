@@ -1,4 +1,4 @@
-# Precision au 10-12-2026 14:07
+# Precision au 10-12-2026 16:14
 
 | Table des matieres | Description |
 |--------------------|-------------|
@@ -45,9 +45,9 @@
 | 26 | [300157117](../300157117/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266407954?s=460&v=4' width=20 height=20></image>](https://github.com/lounisrayan) | [10.7.236.200](https://10.7.236.200:8006) | :white_check_mark: |
 | 27 | [300157184](../300157184/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/275812708?s=460&v=4' width=20 height=20></image>](https://github.com/topanta) | [10.7.236.200](https://10.7.236.200:8006) | :white_check_mark: |
 | 28 | [300157275](../300157275/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/307787126?s=460&v=4' width=20 height=20></image>](https://github.com/benkarayahia01-hue) | [10.7.236.200](https://10.7.236.200:8006) | :white_check_mark: |
-| 29 | [300157301](../300157301/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/258898045?s=460&v=4' width=20 height=20></image>](https://github.com/Amhn25) | [-](-) | :x: |
+| 29 | [300157301](../300157301/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/258898045?s=460&v=4' width=20 height=20></image>](https://github.com/Amhn25) | [10.7.236.200](https://10.7.236.200:8006) | :white_check_mark: |
 | 30 | [300157330](../300157330/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231571164?s=460&v=4' width=20 height=20></image>](https://github.com/toufikmekbel) | [10.7.236.200](https://10.7.236.200:8006) | :white_check_mark: |
 | 31 | [300157374](../300157374/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/255961683?s=460&v=4' width=20 height=20></image>](https://github.com/yanisna) | [10.7.236.200](https://10.7.236.200:8006) | :white_check_mark: |
 | 32 | [300157416](../300157416/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232939450?s=460&v=4' width=20 height=20></image>](https://github.com/lounisyounes) | [-](-) | :x: |
 | 33 | [300157424](../300157424/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/258873685?s=460&v=4' width=20 height=20></image>](https://github.com/MA-JID-06) | [10.7.236.200](https://10.7.236.200:8006) | :white_check_mark: |
-| :abacus: | \$\displaystyle\sum_{i=1}^{33} s_i\$ = 26 📈 78.79% |
+| :abacus: | \$\displaystyle\sum_{i=1}^{33} s_i\$ = 27 📈 81.82% |

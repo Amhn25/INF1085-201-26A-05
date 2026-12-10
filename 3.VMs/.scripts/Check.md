@@ -1,4 +1,4 @@
-# Precision au 10-12-2026 16:07
+# Precision au 10-12-2026 16:11
 
 | Table des matieres | Description |
 |--------------------|-------------|
@@ -31,7 +31,7 @@
 | 13 | [300151835](../300151835/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/255944310?s=460&v=4' width=20 height=20></image>](https://github.com/benhammoucheliza928-eng) | ubuntu@10.7.236.173 | [10.7.236.198](https://10.7.236.198:8006) | 201 | :no_entry: |
 | 14 | [300153676](../300153676/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/255968971?s=460&v=4' width=20 height=20></image>](https://github.com/lyes-ik) | lyes@10.7.236.174 | [10.7.236.198](https://10.7.236.198:8006) | 104 | :white_check_mark: |
 | 15 | [300154023](../300154023/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/267740367?s=460&v=4' width=20 height=20></image>](https://github.com/silaje123) | ubuntu@10.7.236.175 | [10.7.236.198](https://10.7.236.198:8006) | 175 | :no_entry: |
-| 16 | [300155086](../300155086/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/200866288?s=460&v=4' width=20 height=20></image>](https://github.com/ynsakliii) | ubuntu@10.7.236.176 | [10.7.236.198](https://10.7.236.198:8006) | 0 | :white_check_mark: |
+| 16 | [300155086](../300155086/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/200866288?s=460&v=4' width=20 height=20></image>](https://github.com/ynsakliii) | ubuntu@10.7.236.176 | [10.7.236.198](https://10.7.236.198:8006) | 105 | :white_check_mark: |
 | 17 | [300155109](../300155109/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231572626?s=460&v=4' width=20 height=20></image>](https://github.com/AlexiaKabore) | alexia@10.7.236.177 | [10.7.236.199](https://10.7.236.199:8006) | 105 | :white_check_mark: |
 | 18 | [300155466](../300155466/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232940163?s=460&v=4' width=20 height=20></image>](https://github.com/rekhilahana34-tech) | ubuntu@10.7.236.178 | [10.7.236.199](https://10.7.236.199:8006) | 0 | :no_entry: |
 | 19 | [300155524](../300155524/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/236676877?s=460&v=4' width=20 height=20></image>](https://github.com/Berihan-1995) | ubuntu@10.7.236.179 | [10.7.236.199](https://10.7.236.199:8006) | 0 | :no_entry: |
@@ -41,7 +41,7 @@
 | 23 | [300156497](../300156497/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231499918?s=460&v=4' width=20 height=20></image>](https://github.com/mounakaci) | mouna@10.7.236.183 | [10.7.236.199](https://10.7.236.199:8006) | 101 | :no_entry: |
 | 24 | [300156615](../300156615/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231570011?s=460&v=4' width=20 height=20></image>](https://github.com/waliii81) | walid@10.7.236.184 | [10.7.236.199](https://10.7.236.199:8006) | 300156615 | :white_check_mark: |
 | 25 | [300156967](../300156967/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231502729?s=460&v=4' width=20 height=20></image>](https://github.com/malika2714) | ubuntu@10.7.236.185 | [10.7.236.200](https://10.7.236.200:8006) | 108 | :no_entry: |
-| 26 | [300157117](../300157117/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266407954?s=460&v=4' width=20 height=20></image>](https://github.com/lounisrayan) | ubuntu@10.7.236.186 | [10.7.236.200](https://10.7.236.200:8006) | 103 | :white_check_mark: |
+| 26 | [300157117](../300157117/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266407954?s=460&v=4' width=20 height=20></image>](https://github.com/lounisrayan) | ubuntu@10.7.236.186 | [10.7.236.200](https://10.7.236.200:8006) | 103 | :no_entry: |
 | 27 | [300157184](../300157184/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/275812708?s=460&v=4' width=20 height=20></image>](https://github.com/topanta) | anta@10.7.236.206 | [10.7.236.200](https://10.7.236.200:8006) | 100 | :white_check_mark: |
 | 28 | [300157275](../300157275/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/307787126?s=460&v=4' width=20 height=20></image>](https://github.com/benkarayahia01-hue) | ubuntu@10.7.236.188 | [10.7.236.200](https://10.7.236.200:8006) | 0 | :no_entry: |
 | 29 | [300157301](../300157301/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/258898045?s=460&v=4' width=20 height=20></image>](https://github.com/Amhn25) | ubuntu@10.7.236.189 | [10.7.236.200](https://10.7.236.200:8006) | 0 | :no_entry: |
@@ -49,4 +49,4 @@
 | 31 | [300157374](../300157374/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/255961683?s=460&v=4' width=20 height=20></image>](https://github.com/yanisna) | ubuntu@10.7.236.191 | [10.7.236.200](https://10.7.236.200:8006) | 0 | :no_entry: |
 | 32 | [300157416](../300157416/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232939450?s=460&v=4' width=20 height=20></image>](https://github.com/lounisyounes) | ubuntu@10.7.236.192 | [10.7.236.200](https://10.7.236.200:8006) | 0 | :no_entry: |
 | 33 | [300157424](../300157424/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/258873685?s=460&v=4' width=20 height=20></image>](https://github.com/MA-JID-06) | ubuntu@10.7.236.193 | [10.7.236.200](https://10.7.236.200:8006) | 105 | :white_check_mark: |
-| :abacus: | \$\displaystyle\sum_{i=1}^{33} s_i\$ = 20 📈 60.61% |
+| :abacus: | \$\displaystyle\sum_{i=1}^{33} s_i\$ = 19 📈 57.58% |
