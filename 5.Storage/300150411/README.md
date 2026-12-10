@@ -1,3 +1,5 @@
+> **Vérification réelle dans Proxmox (10 décembre 2026) :** la VM personnelle est `104 (bourhane)`; son disque principal est `scsi0`, actuellement `local-lvm:vm-104-disk-0` (32 Go). Le stockage `nvme-storage` est actif, de type LVM-Thin, avec une capacité affichée d’environ 1,02 To et 12 % d’utilisation. La migration n’a pas encore été effectuée.
+
 > **État au 10 décembre 2026 :** la partie pratique n’est pas encore confirmée. Les commandes et résultats ci-dessous décrivent une procédure; ils ne prouvent pas que le déplacement a été effectué. Les captures restent à ajouter après les vérifications réelles.
 
 > **Sécurité :** ne supprime pas l’ancien disque et ne reformate aucun disque de l’hôte. Vérifie le VMID, le disque source et le stockage cible avec le professeur avant toute opération.
@@ -131,10 +133,10 @@ unused0: local-lvm:vm-VMID-disk-0
 
 Je dois d'abord vérifier que le nouveau disque fonctionne correctement et que je dispose d'une sauvegarde avant toute suppression.
 
-Si l'ancien disque est bien une copie inutilisée et qu'il n'est plus nécessaire, sa suppression peut être effectuée avec :
+Ne supprime pas l'ancienne copie. Conserve-la jusqu'à ce que le disque NVMe ait été vérifié et que le professeur ait confirmé que tu peux la retirer.
 
 ```bash
-qm disk unlink VMID --idlist unused0
+Ne pas supprimer l’ancien disque dans ce labo; le conserver jusqu’à validation explicite du professeur.
 ```
 
 Cette opération libère l'espace occupé sur `local-lvm`. Elle ne doit être faite qu'après vérification du nouveau disque.
