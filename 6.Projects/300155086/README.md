@@ -17,7 +17,7 @@ Déploiement d'un assistant personnel intelligent sur une infrastructure Linux v
 
 **Tarek Akli · 300155086 · Groupe 2 · INF1085 · Collège Boréal**
 
-[Présentation](#présentation) · [Architecture](#architecture) · [Déploiement](#déploiement) · [Sécurité](#sécurité) · [Validation](#validation) · [Limites](#limites-et-perspectives)
+[Présentation](#présentation) · [Architecture](#architecture) · [Déploiement](#déploiement) · [Sécurité](#sécurité) · [Validation](#validation) · [Accès distant](#accès-distant-et-procédure-de-correction) · [Limites](#limites-et-perspectives)
 
 </div>
 
@@ -41,8 +41,10 @@ AURA Cloud Server prolonge mon projet final INF1083, AURA — Personal Intellige
 flowchart TD
     A[Android - AURA Mobile] -->|10.0.2.2:3000| W[Windows - localhost:3000]
     W -->|SSH port 22| N
+    E[Poste réseau autorisé] -->|HTTP 8080 health| H
     subgraph P[Proxmox VE - server198]
         subgraph V[Ubuntu Server - VM 105]
+            H[NGINX - 10.7.236.176:8080] --> N
             N[NGINX - localhost:8080] --> B[Express - localhost:3000]
             S[systemd - aura.service] -. supervise .-> B
             B --> C[Cache audio]
@@ -201,7 +203,8 @@ server {
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Host $host;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_connect_timeout 10s;
         proxy_send_timeout 150s;
@@ -245,7 +248,7 @@ L'émulateur utilise l'adresse existante `http://10.0.2.2:3000`. Aucun serveur N
 | :--- | :--- |
 | Clé API côté serveur | `.env` exclu de Git, permissions 600 |
 | Backend | Écoute sur 127.0.0.1:3000 |
-| Proxy AURA | Écoute sur 127.0.0.1:8080 |
+| Proxy AURA | 127.0.0.1:8080 (API complète) ; 10.7.236.176:8080 (health uniquement) |
 | Transport distant | Tunnel SSH chiffré |
 | Privilèges | Service exécuté avec le compte ubuntu, non root |
 | Pare-feu UFW | Inactif lors de la vérification |
@@ -260,7 +263,7 @@ systemctl is-enabled aura nginx
 
 <img src="images/10-securite.png" alt="Vérification des ports et des services" width="100%" />
 
-L'avertissement `ERR_ERL_UNEXPECTED_X_FORWARDED_FOR` a été observé pendant les tests. La correction envisagée consiste à remplacer l'en-tête X-Forwarded-For de Nginx par `$remote_addr` et à déclarer `app.set('trust proxy', 'loopback');` dans Express, avant les middlewares de limitation. Sa validation après modification reste à effectuer.
+L'avertissement `ERR_ERL_UNEXPECTED_X_FORWARDED_FOR` a été observé pendant les tests. Le 10 décembre, Nginx utilisait déjà `X-Forwarded-For $remote_addr`. La configuration trust proxy dans Express et la disparition de l'avertissement restent à vérifier.
 
 ## Validation
 
@@ -279,18 +282,97 @@ sudo journalctl -u aura.service -f
 | Synthèse vocale | Génération audio PCM 24 kHz réussie |
 | Cache audio | SAVED |
 | Reverse proxy | Health via port 8080 validé |
-| Tunnel SSH | Health depuis Windows validé |
+| Tunnel SSH | Health et chat Gemini validés depuis Windows le 10 décembre 2026 |
 | Application Android | Interface lancée ; requêtes chat et voix observées côté serveur pendant la démonstration |
-| Démarrage automatique | Services enabled ; test de redémarrage complet non effectué |
-| Dernière vérification distante | Connexion SSH indisponible ; nouvel essai nécessaire depuis le réseau autorisé |
+| Démarrage automatique | aura, nginx et ssh.socket enabled et active ; redémarrage complet non testé |
+| Dernière vérification distante | SSH, health et chat opérationnels depuis Windows le 10 décembre 2026 |
 
 ### Dépannage
 
-Le premier démarrage systemd s'est terminé immédiatement alors que le processus manuel occupait encore le port 3000. Après l'arrêt du processus manuel et le redémarrage du service, l'état `active (running)` a été obtenu. Un blocage Android a également nécessité un redémarrage de l'émulateur. Plus tard, l'accès SSH à la VM a expiré ; la disponibilité actuelle du serveur n'a pas pu être revérifiée.
+Le premier démarrage systemd s'est terminé immédiatement alors que le processus manuel occupait encore le port 3000. Après l'arrêt du processus manuel et le redémarrage du service, l'état `active (running)` a été obtenu. Un blocage Android a également nécessité un redémarrage de l'émulateur. Une indisponibilité SSH a été observée auparavant. Le 10 décembre, la connexion a été rétablie et les tests réseau et Gemini ont réussi.
+
+## Accès distant et procédure de correction
+
+> Mise à jour du 10 décembre 2026 — Le serveur AURA fonctionne sur la VM du collège indépendamment du PC étudiant, tant que la VM reste allumée. Depuis le domicile, un accès distant autorisé au réseau du collège est nécessaire. Cet accès n'a pas encore été testé par l'enseignant.
+
+| Élément | Valeur |
+| :--- | :--- |
+| Proxmox | server198 — 10.7.236.198 |
+| VM | 105 — tarek |
+| Adresse IP | `10.7.236.176` |
+| SSH | TCP 22 |
+| Nginx | TCP 8080 |
+| API | AURA 1.1.0 |
+
+### 09 — Accès réseau Nginx
+
+Bloc supplémentaire ajouté à `/etc/nginx/sites-available/aura`, en conservant le bloc local existant :
+
+```nginx
+server {
+    listen 10.7.236.176:8080;
+    server_name 10.7.236.176;
+    location = /health {
+        proxy_pass http://127.0.0.1:8080/health;
+    }
+    location / {
+        return 403;
+    }
+}
+```
+
+```bash
+sudo nginx -t && sudo systemctl reload nginx
+curl http://10.7.236.176:8080/health
+```
+
+**Lien de vérification : [AURA Health](http://10.7.236.176:8080/health)**
+
+<img src="images/15-acces-reseau.png" alt="API AURA accessible dans Edge depuis Windows sur le réseau du collège" width="100%" />
+
+La route `/health` est accessible directement sur le réseau privé. Les autres routes restent protégées par l'accès SSH. Aucun Cloudflare ni publication Internet n'a été configuré.
+
+### 10 — Tester le chat depuis Windows
+
+Depuis le réseau autorisé du collège, ouvrir PowerShell. Remplacer `COMPTE_AUTORISE` par un compte SSH personnel autorisé sur la VM. Ne pas partager les identifiants de l'étudiant.
+
+```powershell
+Test-NetConnection 10.7.236.176 -Port 22
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:3001:127.0.0.1:8080 COMPTE_AUTORISE@10.7.236.176
+```
+
+Laisser le tunnel ouvert. Dans un second PowerShell :
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:3001/health
+Invoke-RestMethod -Uri "http://127.0.0.1:3001/api/chat" -Method Post -ContentType "application/json" -Body '{"message":"Bonjour AURA","history":[]}'
+```
+
+Résultat observé le 10 décembre depuis Windows avec le compte étudiant :
+
+```text
+name               status version
+AURA Intelligence  online 1.1.0
+
+success response                                        engine
+True    Bonjour ! Comment puis-je t'aider aujourd'hui ? gemini
+```
+
+Pour tester l'application mobile, consulter le projet INF1083 indiqué dans la présentation et utiliser le tunnel avec le port local 3000 à la place de 3001, si ce port est libre. Le lien health n'est pas une interface web de l'application. La voix n'a pas été retestée depuis le poste du professeur.
+
+### 11 — Persistance des services
+
+```bash
+systemctl is-enabled aura nginx ssh.socket
+systemctl is-active aura nginx ssh.socket
+```
+
+Les trois unités ont retourné `enabled` et `active`. Le démarrage SSH est assuré par `ssh.socket`. Le démarrage complet de la VM après redémarrage de Proxmox n'a pas été testé.
+
 
 ## Limites et perspectives
 
-- Accès réservé à un poste disposant d'un accès réseau autorisé à la VM ; aucune publication Internet.
+- Accès réservé à un poste disposant d'un accès réseau autorisé à la VM ; aucune publication Internet. L'accès depuis le domicile et les droits SSH du professeur restent à confirmer.
 - Validation de la correction du proxy et du redémarrage automatique à terminer.
 - Renforcement du pare-feu sans compromettre l'accès SSH du professeur, authentification applicative et maîtrise des quotas avant tout accès partagé.
 - Mise à jour des paquets système, politique de rétention et protection du cache audio à prévoir.
