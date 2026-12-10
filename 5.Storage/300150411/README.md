@@ -1,3 +1,8 @@
+> **État au 10 décembre 2026 :** la partie pratique n’est pas encore confirmée. Les commandes et résultats ci-dessous décrivent une procédure; ils ne prouvent pas que le déplacement a été effectué. Les captures restent à ajouter après les vérifications réelles.
+
+> **Sécurité :** ne supprime pas l’ancien disque et ne reformate aucun disque de l’hôte. Vérifie le VMID, le disque source et le stockage cible avec le professeur avant toute opération.
+
+
 # 5.Storage - Stockage Proxmox
 
 **Nom :** Bourhane Kessouri  
