@@ -62,3 +62,8 @@ Ces commandes sont proposées pour l’analyse du nœud; aucun résultat de comm
 ## Résumé
 
 Le disque principal de la VM 104 a été déplacé de local-lvm vers nvme-storage. Proxmox confirme le nouveau volume de 32 Gio, la réussite de la tâche de déplacement et le redémarrage de la VM. L’ancienne copie reste conservée sur local-lvm comme disque inutilisé.
+
+
+## Capture de la migration
+
+![Le disque vm-104-disk-0 apparaît sur nvme-storage, au format raw et avec une taille de 32 Gio.](images/Capture%20d%27%C3%A9cran%202026-12-10%20142526.png)
