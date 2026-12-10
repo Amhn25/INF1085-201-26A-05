@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aide-mémoire interactif de commandes Linux pour INF1085.">
+  <title>Aide-mémoire Linux | INF1085</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/"><b>$</b> Linux<span>Pratique</span></a><span class="tag">INF1085 · Administration Linux</span></header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">Un outil simple pour le terminal</p>
+    <h1>Les commandes Linux,<br><em>à portée de main.</em></h1>
+    <p class="intro">Recherche une commande, choisis une catégorie et copie-la pour tes travaux sur Ubuntu et Proxmox.</p>
+    <label class="search" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Ex. mémoire, réseau, services…" autocomplete="off"><kbd>/</kbd></label>
+    <p id="count" class="count" aria-live="polite"></p>
+  </section>
+  <section aria-label="Bibliothèque des commandes">
+    <div class="filters" role="group" aria-label="Filtrer par catégorie">
+      <button class="filter active" data-filter="all" aria-pressed="true">Tout</button><button class="filter" data-filter="system" aria-pressed="false">Système</button><button class="filter" data-filter="network" aria-pressed="false">Réseau</button><button class="filter" data-filter="storage" aria-pressed="false">Stockage</button><button class="filter" data-filter="services" aria-pressed="false">Services</button>
+    </div>
+    <div id="commands" class="grid">
+      <article class="card" data-category="system" data-search="uname système version noyau linux"><div class="card-top"><span>Système</span><small>01</small></div><h2>Informations système</h2><p>Affiche le noyau et l’architecture de la machine.</p><div class="command"><code>uname -a</code><button data-copy="uname -a">Copier</button></div></article>
+      <article class="card" data-category="system" data-search="hostname nom machine ordinateur"><div class="card-top"><span>Système</span><small>02</small></div><h2>Identifier la machine</h2><p>Montre le nom d’hôte et les paramètres du système.</p><div class="command"><code>hostnamectl</code><button data-copy="hostnamectl">Copier</button></div></article>
+      <article class="card" data-category="system" data-search="mémoire ram libre free"><div class="card-top"><span>Système</span><small>03</small></div><h2>Vérifier la mémoire</h2><p>Présente la mémoire utilisée et disponible.</p><div class="command"><code>free -h</code><button data-copy="free -h">Copier</button></div></article>
+      <article class="card" data-category="network" data-search="réseau adresse ip interfaces"><div class="card-top"><span>Réseau</span><small>04</small></div><h2>Afficher les adresses réseau</h2><p>Liste les interfaces réseau et leurs adresses IP.</p><div class="command"><code>ip addr</code><button data-copy="ip addr">Copier</button></div></article>
+      <article class="card" data-category="storage" data-search="disque partitions lsblk stockage"><div class="card-top"><span>Stockage</span><small>05</small></div><h2>Examiner les disques</h2><p>Montre les disques, partitions et points de montage.</p><div class="command"><code>lsblk -f</code><button data-copy="lsblk -f">Copier</button></div></article>
+      <article class="card" data-category="storage" data-search="espace disque filesystem df"><div class="card-top"><span>Stockage</span><small>06</small></div><h2>Vérifier l’espace disque</h2><p>Affiche l’espace utilisé et disponible.</p><div class="command"><code>df -h</code><button data-copy="df -h">Copier</button></div></article>
+      <article class="card" data-category="services" data-search="service nginx serveur web systemctl statut"><div class="card-top"><span>Services</span><small>07</small></div><h2>Vérifier le serveur Web</h2><p>Indique si le service Nginx fonctionne.</p><div class="command"><code>systemctl status nginx</code><button data-copy="systemctl status nginx">Copier</button></div></article>
+      <article class="card" data-category="services" data-search="journaux logs dépannage nginx journalctl"><div class="card-top"><span>Services</span><small>08</small></div><h2>Consulter les journaux Web</h2><p>Affiche les 50 dernières lignes du journal Nginx.</p><div class="command"><code>journalctl -u nginx -n 50 --no-pager</code><button data-copy="journalctl -u nginx -n 50 --no-pager">Copier</button></div></article>
+    </div>
+    <p id="empty" class="empty" hidden>Aucune commande ne correspond à cette recherche.</p>
+  </section>
+  <aside class="tip"><b>!</b><div><h2>Avant d’exécuter une commande</h2><p>Lis-la et vérifie son effet. Les commandes de cette page servent à observer le système; utilise <code>sudo</code> seulement quand c’est nécessaire.</p></div></aside>
+</main>
+<footer><span>Projet final · INF1085</span><span>Créé pour pratiquer l’administration Linux</span></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
