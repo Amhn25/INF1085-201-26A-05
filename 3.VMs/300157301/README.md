@@ -1,5 +1,5 @@
 # 🐧 Installation de ma VM Ubuntu
-**nom* abdenour
+**nom* Abdenour Mehani
 **Matricule** · 300157301  
 **Groupe** · 4
 
