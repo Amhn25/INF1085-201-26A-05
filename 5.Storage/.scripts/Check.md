@@ -1,4 +1,4 @@
-# Precision au 10-12-2026 13:59
+# Precision au 10-12-2026 14:07
 
 | Table des matieres | Description |
 |--------------------|-------------|
@@ -41,7 +41,7 @@
 | 23 | [300156497](../300156497/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231499918?s=460&v=4' width=20 height=20></image>](https://github.com/mounakaci) | [10.7.236.199](https://10.7.236.199:8006) | 101 | :bullettrain_side: |
 | 24 | [300156615](../300156615/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231570011?s=460&v=4' width=20 height=20></image>](https://github.com/waliii81) | [10.7.236.199](https://10.7.236.199:8006) | 184 | :x: |
 | 25 | [300156967](../300156967/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231502729?s=460&v=4' width=20 height=20></image>](https://github.com/malika2714) | [10.7.236.200](https://10.7.236.200:8006) | 108 | :bullettrain_side: |
-| 26 | [300157117](../300157117/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266407954?s=460&v=4' width=20 height=20></image>](https://github.com/lounisrayan) | [10.7.236.200](https://10.7.236.200:8006) | 0 | :x: |
+| 26 | [300157117](../300157117/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266407954?s=460&v=4' width=20 height=20></image>](https://github.com/lounisrayan) | [10.7.236.200](https://10.7.236.200:8006) | 103 | :bullettrain_side: |
 | 27 | [300157184](../300157184/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/275812708?s=460&v=4' width=20 height=20></image>](https://github.com/topanta) | [10.7.236.200](https://10.7.236.200:8006) | 100 | :bullettrain_side: |
 | 28 | [300157275](../300157275/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/307787126?s=460&v=4' width=20 height=20></image>](https://github.com/benkarayahia01-hue) | [10.7.236.200](https://10.7.236.200:8006) | 0 | :x: |
 | 29 | [300157301](../300157301/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/258898045?s=460&v=4' width=20 height=20></image>](https://github.com/Amhn25) | [10.7.236.200](https://10.7.236.200:8006) | 0 | :x: |
@@ -49,4 +49,4 @@
 | 31 | [300157374](../300157374/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/255961683?s=460&v=4' width=20 height=20></image>](https://github.com/yanisna) | [10.7.236.200](https://10.7.236.200:8006) | 0 | :x: |
 | 32 | [300157416](../300157416/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232939450?s=460&v=4' width=20 height=20></image>](https://github.com/lounisyounes) | [10.7.236.200](https://10.7.236.200:8006) | 0 | :x: |
 | 33 | [300157424](../300157424/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/258873685?s=460&v=4' width=20 height=20></image>](https://github.com/MA-JID-06) | [10.7.236.200](https://10.7.236.200:8006) | 0 | :x: |
-| :abacus: | \$\displaystyle\sum_{i=1}^{33} s_i\$ = 20 📈 60.61% |
+| :abacus: | \$\displaystyle\sum_{i=1}^{33} s_i\$ = 21 📈 63.64% |

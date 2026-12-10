@@ -1,4 +1,4 @@
-# Precision au 10-12-2026 13:54
+# Precision au 10-12-2026 14:04
 
 | Table des matieres | Description |
 |--------------------|-------------|
@@ -41,7 +41,7 @@
 | 23 | [300156497](../300156497/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231499918?s=460&v=4' width=20 height=20></image>](https://github.com/mounakaci) | mouna@10.7.236.183 | [10.7.236.199](https://10.7.236.199:8006) | 101 | :no_entry: |
 | 24 | [300156615](../300156615/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231570011?s=460&v=4' width=20 height=20></image>](https://github.com/waliii81) | walid@10.7.236.184 | [10.7.236.199](https://10.7.236.199:8006) | 184 | :no_entry: |
 | 25 | [300156967](../300156967/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231502729?s=460&v=4' width=20 height=20></image>](https://github.com/malika2714) | ubuntu@10.7.236.185 | [10.7.236.200](https://10.7.236.200:8006) | 108 | :no_entry: |
-| 26 | [300157117](../300157117/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266407954?s=460&v=4' width=20 height=20></image>](https://github.com/lounisrayan) | ubuntu@10.7.236.186 | [10.7.236.200](https://10.7.236.200:8006) | 0 | :white_check_mark: |
+| 26 | [300157117](../300157117/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266407954?s=460&v=4' width=20 height=20></image>](https://github.com/lounisrayan) | ubuntu@10.7.236.186 | [10.7.236.200](https://10.7.236.200:8006) | 103 | :white_check_mark: |
 | 27 | [300157184](../300157184/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/275812708?s=460&v=4' width=20 height=20></image>](https://github.com/topanta) | anta@10.7.236.206 | [10.7.236.200](https://10.7.236.200:8006) | 100 | :white_check_mark: |
 | 28 | [300157275](../300157275/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/307787126?s=460&v=4' width=20 height=20></image>](https://github.com/benkarayahia01-hue) | ubuntu@10.7.236.188 | [10.7.236.200](https://10.7.236.200:8006) | 0 | :no_entry: |
 | 29 | [300157301](../300157301/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/258898045?s=460&v=4' width=20 height=20></image>](https://github.com/Amhn25) | ubuntu@10.7.236.189 | [10.7.236.200](https://10.7.236.200:8006) | 0 | :no_entry: |
